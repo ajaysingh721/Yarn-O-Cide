@@ -11,10 +11,12 @@ import {
   Menu,
   X,
   ChevronRight,
+  Package,
 } from 'lucide-react';
 
 const navItems = [
   { label: 'Dashboard', href: '/admin', icon: LayoutDashboard },
+  { label: 'Inventory', href: '/admin/inventory', icon: Package },
   { label: 'Orders', href: '/admin/orders', icon: ShoppingBag },
   { label: 'Custom Orders', href: '/admin/customs', icon: Palette },
   { label: 'Subscribers', href: '/admin/subscribers', icon: Mail },
