@@ -1,0 +1,188 @@
+// Prisma Schema for Yarn-o-Cide
+// ===============================
+// Database: PostgreSQL (recommended) or MongoDB
+// Run: npx prisma generate && npx prisma db push
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================
+// PRODUCT & CATALOG
+// ============================================================
+
+model Product {
+  id              String   @id @default(cuid())
+  name            String
+  slug            String   @unique
+  description     String
+  longDescription String   @db.Text
+  price           Int      // Price in paisa (INR smallest unit)
+  compareAtPrice  Int?
+  images          String[] // Array of image URLs
+  category        String   // 'festival-wear' | 'streetwear' | 'home-dopecor' | 'amigurumi'
+  tags            String[]
+  inStock         Boolean  @default(true)
+  stockCount      Int      @default(0)
+  sizes           String[]
+  yarnType        String
+  careInstructions String[]
+  stylingTips     String[]
+  weight          String?
+  dimensions      String?
+  rating          Float    @default(0)
+  reviewCount     Int      @default(0)
+  isFeatured      Boolean  @default(false)
+  isNew           Boolean  @default(false)
+  isLimitedEdition Boolean @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  colors     ProductColor[]
+  orderItems OrderItem[]
+  reviews    Review[]
+
+  @@index([category])
+  @@index([slug])
+}
+
+model ProductColor {
+  id        String  @id @default(cuid())
+  name      String
+  hex       String
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+// ============================================================
+// ORDERS
+// ============================================================
+
+model Order {
+  id              String   @id @default(cuid())
+  orderNumber     String   @unique
+  items           OrderItem[]
+  totalAmount     Int
+  subtotal        Int
+  shipping        Int
+  discount        Int      @default(0)
+  status          String   @default("pending") // pending, confirmed, processing, shipped, delivered, cancelled
+  paymentMethod   String   // upi, credit-card, debit-card, netbanking, cod
+  paymentStatus   String   @default("pending") // pending, completed, failed, refunded
+  paymentId       String?  // Razorpay/Stripe payment ID
+  shippingAddress Json     // Address object
+  customerEmail   String
+  customerPhone   String
+  estimatedDelivery DateTime?
+  trackingId      String?
+  notes           String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([customerEmail])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model OrderItem {
+  id            String  @id @default(cuid())
+  orderId       String
+  order         Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId     String
+  product       Product @relation(fields: [productId], references: [id])
+  quantity      Int
+  price         Int     // Price at time of order
+  selectedSize  String?
+  selectedColor String?
+}
+
+// ============================================================
+// CUSTOM ORDERS
+// ============================================================
+
+model CustomOrder {
+  id              String   @id @default(cuid())
+  orderNumber     String   @unique
+  customerName    String
+  customerEmail   String
+  customerPhone   String
+  yarnType        String   // organic-cotton, premium-merino, chunky-acrylic, metallic-blend
+  colors          String[] // Array of color IDs
+  itemType        String
+  measurements    Json     // Dynamic key-value measurements
+  referenceImages String[] // Array of image URLs
+  additionalNotes String?  @db.Text
+  status          String   @default("submitted") // submitted, quoted, approved, in-progress, completed, shipped
+  quotedPrice     Int?
+  estimatedDays   Int?
+  adminNotes      String?  @db.Text
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([customerEmail])
+  @@index([status])
+}
+
+// ============================================================
+// REVIEWS
+// ============================================================
+
+model Review {
+  id           String   @id @default(cuid())
+  productId    String
+  product      Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  customerName String
+  customerEmail String?
+  rating       Int      // 1-5
+  title        String
+  text         String   @db.Text
+  images       String[]
+  isVerified   Boolean  @default(false)
+  isApproved   Boolean  @default(false)
+  createdAt    DateTime @default(now())
+
+  @@index([productId])
+  @@index([rating])
+}
+
+// ============================================================
+// NEWSLETTER & REFERRALS
+// ============================================================
+
+model Subscriber {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String?
+  referralCode String   @unique
+  referredBy   String?  // Referral code of the referrer
+  discountUsed Boolean  @default(false)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  @@index([referralCode])
+  @@index([referredBy])
+}
+
+// ============================================================
+// CAMPAIGNS
+// ============================================================
+
+model Campaign {
+  id              String   @id @default(cuid())
+  title           String
+  tagline         String
+  description     String   @db.Text
+  bannerImage     String
+  startDate       DateTime
+  endDate         DateTime
+  discountPercent Int?
+  isActive        Boolean  @default(false)
+  products        String[] // Array of product IDs
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
