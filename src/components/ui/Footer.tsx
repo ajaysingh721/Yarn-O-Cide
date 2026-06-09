@@ -5,12 +5,13 @@ import Image from 'next/image';
 import { Camera, MessageCircle, Video, Mail, Heart } from 'lucide-react';
 
 const shopLinks = [
-  { label: 'Festival Wear', href: '/shop?category=festival-wear' },
-  { label: 'Streetwear', href: '/shop?category=streetwear' },
-  { label: 'Home Dope-cor', href: '/shop?category=home-dopecor' },
-  { label: 'Amigurumi', href: '/shop?category=amigurumi' },
-  { label: 'Office Decor', href: '/shop?category=office-decor' },
-  { label: 'Jewellery', href: '/shop?category=jewellery' },
+  { label: 'Bouquet', href: '/shop?category=bouquet' },
+  { label: 'Flowers', href: '/shop?category=flowers' },
+  { label: 'Keychains', href: '/shop?category=keychains' },
+  { label: 'Corporate Gifting', href: '/shop?category=corporate-gifting' },
+  { label: 'Mini Purses', href: '/shop?category=mini-purses' },
+  { label: 'Amigurumi Toys', href: '/shop?category=amigurumi-toys' },
+  { label: 'Premium Jewelry', href: '/shop?category=premium-jewelry' },
 ];
 
 const companyLinks = [

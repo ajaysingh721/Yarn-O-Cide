@@ -1,15 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: [
+  async rewrites() {
+    return [
       {
-        protocol: "https",
-        hostname: "**",
+        source: '/health',
+        destination: '/api/health', // Ensure this points to a simple static json if needed
       },
-    ],
+    ];
   },
-  allowedDevOrigins: ['192.168.1.15']
 };
 
 export default nextConfig;

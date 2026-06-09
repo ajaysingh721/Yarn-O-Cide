@@ -1,7 +1,7 @@
 // ============================================================
 // PRODUCT TYPES
 // ============================================================
-export type ProductCategory = 'festival-wear' | 'streetwear' | 'home-dopecor' | 'amigurumi' | 'office-decor' | 'jewellery';
+export type ProductCategory = 'bouquet' | 'flowers' | 'keychains' | 'corporate-gifting' | 'mini-purses' | 'amigurumi-toys' | 'premium-jewelry';
 
 export interface Product {
   id: string;
