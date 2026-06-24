@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -13,13 +13,14 @@ import {
   AlertTriangle,
   Sparkles,
   PackageOpen,
+  Loader2,
 } from 'lucide-react';
 import Navbar from '@/components/ui/Navbar';
 import Footer from '@/components/ui/Footer';
 import CartDrawer from '@/components/ui/CartDrawer';
-import { products, categories } from '@/data';
+import { categories } from '@/data';
 import { useCartStore } from '@/stores/cart-store';
-import type { ProductCategory } from '@/types';
+import type { ProductCategory, Product } from '@/types';
 
 type SortOption = 'newest' | 'price-asc' | 'price-desc' | 'rating';
 
@@ -58,6 +59,8 @@ function StarRating({ rating, count }: { rating: number; count: number }) {
 }
 
 export default function ShopPage() {
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState<ProductCategory | 'all'>('all');
   const [sort, setSort] = useState<SortOption>('newest');
@@ -66,6 +69,19 @@ export default function ShopPage() {
 
   const addItem = useCartStore((s) => s.addItem);
   const openCart = useCartStore((s) => s.openCart);
+
+  useEffect(() => {
+    fetch('/api/products')
+      .then(res => res.json())
+      .then(data => {
+        setProducts(data.products || []);
+        setLoading(false);
+      })
+      .catch(err => {
+        console.error('Failed to fetch products', err);
+        setLoading(false);
+      });
+  }, []);
 
   const filtered = useMemo(() => {
     let list = [...products];
@@ -107,7 +123,7 @@ export default function ShopPage() {
     }
 
     return list;
-  }, [search, activeCategory, sort]);
+  }, [search, activeCategory, sort, products]);
 
   function handleQuickAdd(productId: string) {
     const product = products.find((p) => p.id === productId);
@@ -247,7 +263,11 @@ export default function ShopPage() {
       {/* Product Grid */}
       <section className="flex-1 px-4 sm:px-6 lg:px-8 pb-16">
         <div className="mx-auto max-w-7xl">
-          {filtered.length === 0 ? (
+          {loading ? (
+            <div className="flex justify-center py-24">
+              <Loader2 className="animate-spin text-neon-pink" size={32} />
+            </div>
+          ) : filtered.length === 0 ? (
             /* Empty state */
             <div className="flex flex-col items-center justify-center py-24 text-center">
               <PackageOpen className="h-20 w-20 text-text-muted mb-4" />

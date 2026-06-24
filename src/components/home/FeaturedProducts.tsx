@@ -1,10 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Star, ShoppingBag, AlertTriangle } from 'lucide-react';
-import { products } from '@/data';
+import { Star, ShoppingBag, AlertTriangle, Loader2 } from 'lucide-react';
 import { useCartStore } from '@/stores/cart-store';
 import type { Product } from '@/types';
 
@@ -39,7 +38,7 @@ function ProductCard({ product }: { product: Product }) {
     e.preventDefault();
     e.stopPropagation();
     setAdding(true);
-    addItem(product);
+    addItem(product, 1, product.sizes?.[0], product.colors?.[0]?.name);
     openCart();
     setTimeout(() => setAdding(false), 600);
   };
@@ -48,18 +47,22 @@ function ProductCard({ product }: { product: Product }) {
     <Link href={`/shop/${product.slug}`} className="group card flex flex-col">
       {/* Image wrapper */}
       <div className="relative overflow-hidden aspect-square bg-obsidian">
-        <Image
-          src={product.images[0]}
-          alt={product.name}
-          fill
-          className="object-cover transition-transform duration-500 group-hover:scale-110"
-        />
+        {product.images?.[0] ? (
+          <Image
+            src={product.images[0]}
+            alt={product.name}
+            fill
+            className="object-cover transition-transform duration-500 group-hover:scale-110"
+          />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center text-text-muted">No Image</div>
+        )}
 
         {/* Badges */}
         <div className="absolute top-3 left-3 flex flex-col gap-1.5">
           {product.isNew && <span className="badge-pink">NEW</span>}
           {product.isLimitedEdition && <span className="badge-gold">LIMITED</span>}
-          {product.compareAtPrice && (
+          {product.compareAtPrice && product.compareAtPrice > product.price && (
             <span className="badge-success">
               {Math.round(
                 ((product.compareAtPrice - product.price) /
@@ -107,7 +110,7 @@ function ProductCard({ product }: { product: Product }) {
           <span className="text-neon-pink font-heading font-bold text-lg">
             {formatPrice(product.price)}
           </span>
-          {product.compareAtPrice && (
+          {product.compareAtPrice && product.compareAtPrice > product.price && (
             <span className="text-text-muted text-sm line-through">
               {formatPrice(product.compareAtPrice)}
             </span>
@@ -129,7 +132,21 @@ function ProductCard({ product }: { product: Product }) {
 }
 
 export default function FeaturedProducts() {
-  const featured = products.filter((p) => p.isFeatured);
+  const [featured, setFeatured] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch('/api/products?featured=true')
+      .then(res => res.json())
+      .then(data => {
+        setFeatured(data.products || []);
+        setLoading(false);
+      })
+      .catch(err => {
+        console.error('Error fetching featured products', err);
+        setLoading(false);
+      });
+  }, []);
 
   return (
     <section className="py-20 md:py-28 px-4 sm:px-6 lg:px-8 bg-obsidian-light/50">
@@ -145,11 +162,17 @@ export default function FeaturedProducts() {
         </div>
 
         {/* Products grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {featured.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
+        {loading ? (
+          <div className="flex justify-center py-12">
+            <Loader2 className="animate-spin text-neon-pink" size={32} />
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {featured.slice(0, 4).map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        )}
 
         {/* View all link */}
         <div className="text-center mt-12">

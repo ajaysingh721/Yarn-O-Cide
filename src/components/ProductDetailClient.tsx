@@ -25,7 +25,7 @@ import {
 import Navbar from '@/components/ui/Navbar';
 import Footer from '@/components/ui/Footer';
 import CartDrawer from '@/components/ui/CartDrawer';
-import { products, reviews as allReviews, deliveryZones, categories } from '@/data';
+import { reviews as allReviews, deliveryZones, categories } from '@/data';
 import { useCartStore } from '@/stores/cart-store';
 import type { Product, Review } from '@/types';
 
