@@ -99,10 +99,51 @@ export const useCustomOrderStore = create<CustomOrderState>()((set, get) => ({
   setCustomerInfo: (name, email, phone) => set({ customerName: name, customerEmail: email, customerPhone: phone }),
 
   submit: async () => {
+    const state = get();
     set({ isSubmitting: true });
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    set({ isSubmitting: false, isSubmitted: true });
+
+    try {
+      // Upload reference images first
+      let uploadedImageUrls: string[] = [];
+      if (state.referenceImages.length > 0) {
+        const uploadResults = await Promise.all(
+          state.referenceImages.map(async (file) => {
+            const fd = new FormData();
+            fd.append('file', file);
+            const res = await fetch('/api/upload', { method: 'POST', body: fd });
+            const data = await res.json();
+            return res.ok ? (data.url as string) : null;
+          })
+        );
+        uploadedImageUrls = uploadResults.filter((u): u is string => u !== null);
+      }
+
+      const response = await fetch('/api/custom-orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          yarnType: state.yarnType,
+          colors: state.selectedColors,
+          itemType: state.itemType,
+          measurements: state.measurements,
+          referenceImages: uploadedImageUrls,
+          additionalNotes: state.additionalNotes,
+          customerName: state.customerName,
+          customerEmail: state.customerEmail,
+          customerPhone: state.customerPhone,
+        }),
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || 'Failed to submit custom order');
+      }
+
+      set({ isSubmitting: false, isSubmitted: true });
+    } catch (error) {
+      set({ isSubmitting: false });
+      throw error;
+    }
   },
 
   reset: () => set(initialState),

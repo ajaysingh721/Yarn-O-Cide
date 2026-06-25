@@ -5,12 +5,6 @@ import { X, Gift, Copy, Check, Sparkles } from 'lucide-react';
 
 const STORAGE_KEY = 'yoc-newsletter-dismissed';
 
-function generateReferralCode(name: string): string {
-  const base = name.trim().toUpperCase().replace(/\s+/g, '').slice(0, 6);
-  const rand = Math.random().toString(36).substring(2, 6).toUpperCase();
-  return `${base || 'REBEL'}${rand}`;
-}
-
 export default function NewsletterPopup() {
   const [show, setShow] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -18,6 +12,8 @@ export default function NewsletterPopup() {
   const [email, setEmail] = useState('');
   const [referralCode, setReferralCode] = useState('');
   const [copied, setCopied] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState('');
 
   useEffect(() => {
     try {
@@ -40,13 +36,27 @@ export default function NewsletterPopup() {
     }
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) return;
+    setIsLoading(true);
+    setError('');
 
-    const code = generateReferralCode(name);
-    setReferralCode(code);
-    setSubmitted(true);
+    try {
+      const res = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, name }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to subscribe');
+      setReferralCode(data.referralCode || '');
+      setSubmitted(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const copyCode = async () => {
@@ -124,10 +134,11 @@ export default function NewsletterPopup() {
                 onChange={(e) => setEmail(e.target.value)}
                 className="input-field text-sm"
               />
-              <button type="submit" className="btn-primary w-full flex items-center justify-center gap-2">
+              <button type="submit" disabled={isLoading} className="btn-primary w-full flex items-center justify-center gap-2 disabled:opacity-60">
                 <Sparkles size={16} />
-                Get My 15% Off
+                {isLoading ? 'Joining…' : 'Get My 15% Off'}
               </button>
+              {error && <p className="text-red-400 text-xs text-center">{error}</p>}
             </form>
 
             <p className="text-text-muted text-xs text-center mt-4">

@@ -132,7 +132,7 @@ export default function ProductFormModal({ product, onClose, onSave }: ProductFo
         reviewCount: Number(reviewCount),
       };
 
-      const url = isEdit ? `/api/products/\${product.id}` : '/api/products';
+      const url = isEdit ? `/api/products/${product.id}` : '/api/products';
       const method = isEdit ? 'PUT' : 'POST';
 
       const res = await fetch(url, {

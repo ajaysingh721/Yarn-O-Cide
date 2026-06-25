@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
+import { createCustomOrder, getAllCustomOrders } from '@/lib/db';
 
-// In production, this would use a database and email service
-const customOrders: Record<string, unknown>[] = [];
+export const dynamic = 'force-dynamic';
 
 export async function POST(request: Request) {
   try {
@@ -31,49 +31,20 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Contact information is required' }, { status: 400 });
     }
 
-    const customOrder = {
-      id: `CUST-${Date.now()}`,
+    const orderData = {
       yarnType,
       colors,
       itemType,
       measurements: measurements || {},
-      referenceImages: [], // File upload handled separately
+      referenceImages: [],
       additionalNotes: additionalNotes || '',
       customerName,
       customerEmail,
       customerPhone,
-      status: 'submitted',
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
+      status: 'submitted' as const,
     };
 
-    customOrders.push(customOrder);
-
-    // ============================================
-    // EMAIL NOTIFICATION STUB
-    // ============================================
-    // Send confirmation email to customer:
-    // await sendEmail({
-    //   to: customerEmail,
-    //   subject: `Custom Order Received - ${customOrder.id}`,
-    //   template: 'custom-order-confirmation',
-    //   data: {
-    //     customerName,
-    //     orderId: customOrder.id,
-    //     yarnType,
-    //     colors,
-    //     itemType,
-    //   },
-    // });
-    //
-    // Send notification email to admin:
-    // await sendEmail({
-    //   to: process.env.ADMIN_EMAIL!,
-    //   subject: `New Custom Order - ${customOrder.id}`,
-    //   template: 'admin-custom-order-notification',
-    //   data: customOrder,
-    // });
-    // ============================================
+    const customOrder = createCustomOrder(orderData);
 
     return NextResponse.json({
       success: true,
@@ -83,12 +54,13 @@ export async function POST(request: Request) {
         message: 'Your custom order has been submitted! We will get back to you within 48 hours with a quote.',
       },
     });
-  } catch {
+  } catch (err: any) {
+    console.error(err);
     return NextResponse.json({ error: 'Failed to submit custom order' }, { status: 500 });
   }
 }
 
 export async function GET() {
-  // In production, this would be protected by admin auth
-  return NextResponse.json({ orders: customOrders, total: customOrders.length });
+  const orders = getAllCustomOrders();
+  return NextResponse.json({ orders, total: orders.length });
 }

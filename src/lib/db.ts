@@ -1,8 +1,16 @@
 import Database from 'better-sqlite3';
 import path from 'path';
 import { v4 as uuidv4 } from 'uuid';
-import { products as initialProducts } from '@/data';
-import type { Product, ProductCategory, ProductColor } from '@/types';
+import { 
+  products as initialProducts,
+  sampleOrders as initialOrders,
+  sampleCustomOrders as initialCustomOrders,
+  sampleSubscribers as initialSubscribers
+} from '@/data';
+import type { 
+  Product, ProductCategory, ProductColor, 
+  Order, CustomOrder, NewsletterSubscriber 
+} from '@/types';
 
 let db: Database.Database | null = null;
 
@@ -39,7 +47,54 @@ export function getDb() {
       isNew INTEGER NOT NULL DEFAULT 0,
       isLimitedEdition INTEGER NOT NULL DEFAULT 0,
       createdAt TEXT NOT NULL
-    )
+    );
+
+    CREATE TABLE IF NOT EXISTS orders (
+      id TEXT PRIMARY KEY,
+      items TEXT NOT NULL,
+      totalAmount REAL NOT NULL,
+      subtotal REAL NOT NULL,
+      shipping REAL NOT NULL,
+      discount REAL NOT NULL DEFAULT 0,
+      status TEXT NOT NULL,
+      paymentMethod TEXT NOT NULL,
+      paymentStatus TEXT NOT NULL,
+      shippingAddress TEXT NOT NULL,
+      customerEmail TEXT NOT NULL,
+      customerPhone TEXT NOT NULL,
+      estimatedDelivery TEXT NOT NULL,
+      trackingId TEXT,
+      createdAt TEXT NOT NULL,
+      updatedAt TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS custom_orders (
+      id TEXT PRIMARY KEY,
+      customerName TEXT NOT NULL,
+      customerEmail TEXT NOT NULL,
+      customerPhone TEXT NOT NULL,
+      yarnType TEXT NOT NULL,
+      colors TEXT NOT NULL,
+      itemType TEXT NOT NULL,
+      measurements TEXT NOT NULL,
+      referenceImages TEXT NOT NULL,
+      additionalNotes TEXT,
+      status TEXT NOT NULL,
+      quotedPrice REAL,
+      estimatedDays INTEGER,
+      createdAt TEXT NOT NULL,
+      updatedAt TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS subscribers (
+      id TEXT PRIMARY KEY,
+      email TEXT UNIQUE NOT NULL,
+      name TEXT,
+      referralCode TEXT NOT NULL,
+      referredBy TEXT,
+      discountUsed INTEGER NOT NULL DEFAULT 0,
+      createdAt TEXT NOT NULL
+    );
   `);
 
   return db;
@@ -216,7 +271,7 @@ export function searchProducts(query?: string, category?: string, sort?: string,
 
   if (query) {
     sql += ' AND (name LIKE ? OR description LIKE ? OR tags LIKE ?)';
-    const likeQuery = `%\${query}%`;
+    const likeQuery = `%${query}%`;
     params.push(likeQuery, likeQuery, likeQuery);
   }
 
@@ -252,7 +307,7 @@ export function searchProducts(query?: string, category?: string, sort?: string,
   return { products, total: products.length };
 }
 
-export function seedDatabase() {
+export function seedDatabase(): number {
   const db = getDb();
   const count = db.prepare('SELECT COUNT(*) as count FROM products').get() as { count: number };
   
@@ -309,4 +364,289 @@ export function seedDatabase() {
     return initialProducts.length;
   }
   return 0;
+}
+
+// ============================================================
+// ORDERS
+// ============================================================
+
+function parseOrder(row: any): Order {
+  return {
+    id: row.id,
+    items: JSON.parse(row.items || '[]'),
+    totalAmount: row.totalAmount,
+    subtotal: row.subtotal,
+    shipping: row.shipping,
+    discount: row.discount,
+    status: row.status as Order['status'],
+    paymentMethod: row.paymentMethod as Order['paymentMethod'],
+    paymentStatus: row.paymentStatus as Order['paymentStatus'],
+    shippingAddress: JSON.parse(row.shippingAddress || '{}'),
+    customerEmail: row.customerEmail,
+    customerPhone: row.customerPhone,
+    estimatedDelivery: row.estimatedDelivery,
+    trackingId: row.trackingId,
+    createdAt: row.createdAt,
+    updatedAt: row.updatedAt,
+  };
+}
+
+export function getAllOrders(): Order[] {
+  const db = getDb();
+  const rows = db.prepare('SELECT * FROM orders ORDER BY createdAt DESC').all();
+  return rows.map(parseOrder);
+}
+
+export function getOrderById(id: string): Order | null {
+  const db = getDb();
+  const row = db.prepare('SELECT * FROM orders WHERE id = ?').get(id);
+  return row ? parseOrder(row) : null;
+}
+
+export function createOrder(data: Partial<Order>): Order {
+  const db = getDb();
+  const id = data.id || uuidv4();
+  const now = new Date().toISOString();
+
+  const stmt = db.prepare(`
+    INSERT INTO orders (
+      id, items, totalAmount, subtotal, shipping, discount, status, 
+      paymentMethod, paymentStatus, shippingAddress, customerEmail, 
+      customerPhone, estimatedDelivery, trackingId, createdAt, updatedAt
+    ) VALUES (
+      @id, @items, @totalAmount, @subtotal, @shipping, @discount, @status,
+      @paymentMethod, @paymentStatus, @shippingAddress, @customerEmail,
+      @customerPhone, @estimatedDelivery, @trackingId, @createdAt, @updatedAt
+    )
+  `);
+
+  stmt.run({
+    id,
+    items: JSON.stringify(data.items || []),
+    totalAmount: data.totalAmount || 0,
+    subtotal: data.subtotal || 0,
+    shipping: data.shipping || 0,
+    discount: data.discount || 0,
+    status: data.status || 'pending',
+    paymentMethod: data.paymentMethod || 'upi',
+    paymentStatus: data.paymentStatus || 'pending',
+    shippingAddress: JSON.stringify(data.shippingAddress || {}),
+    customerEmail: data.customerEmail || '',
+    customerPhone: data.customerPhone || '',
+    estimatedDelivery: data.estimatedDelivery || '',
+    trackingId: data.trackingId || null,
+    createdAt: data.createdAt || now,
+    updatedAt: data.updatedAt || now,
+  });
+
+  return getOrderById(id)!;
+}
+
+export function updateOrder(id: string, data: Partial<Order>): Order | null {
+  const db = getDb();
+  const existing = getOrderById(id);
+  if (!existing) return null;
+
+  const merged = { ...existing, ...data };
+  const now = new Date().toISOString();
+
+  const stmt = db.prepare(`
+    UPDATE orders SET
+      status = @status, paymentStatus = @paymentStatus, trackingId = @trackingId, updatedAt = @updatedAt
+    WHERE id = @id
+  `);
+
+  stmt.run({
+    id,
+    status: merged.status,
+    paymentStatus: merged.paymentStatus,
+    trackingId: merged.trackingId,
+    updatedAt: now,
+  });
+
+  return getOrderById(id);
+}
+
+// ============================================================
+// CUSTOM ORDERS
+// ============================================================
+
+function parseCustomOrder(row: any): CustomOrder {
+  return {
+    id: row.id,
+    customerName: row.customerName,
+    customerEmail: row.customerEmail,
+    customerPhone: row.customerPhone,
+    yarnType: row.yarnType as CustomOrder['yarnType'],
+    colors: JSON.parse(row.colors || '[]'),
+    itemType: row.itemType,
+    measurements: JSON.parse(row.measurements || '{}'),
+    referenceImages: JSON.parse(row.referenceImages || '[]'),
+    additionalNotes: row.additionalNotes,
+    status: row.status as CustomOrder['status'],
+    quotedPrice: row.quotedPrice,
+    estimatedDays: row.estimatedDays,
+    createdAt: row.createdAt,
+    updatedAt: row.updatedAt,
+  };
+}
+
+export function getAllCustomOrders(): CustomOrder[] {
+  const db = getDb();
+  const rows = db.prepare('SELECT * FROM custom_orders ORDER BY createdAt DESC').all();
+  return rows.map(parseCustomOrder);
+}
+
+export function getCustomOrderById(id: string): CustomOrder | null {
+  const db = getDb();
+  const row = db.prepare('SELECT * FROM custom_orders WHERE id = ?').get(id);
+  return row ? parseCustomOrder(row) : null;
+}
+
+export function createCustomOrder(data: Partial<CustomOrder>): CustomOrder {
+  const db = getDb();
+  const id = data.id || uuidv4();
+  const now = new Date().toISOString();
+
+  const stmt = db.prepare(`
+    INSERT INTO custom_orders (
+      id, customerName, customerEmail, customerPhone, yarnType, colors,
+      itemType, measurements, referenceImages, additionalNotes, status,
+      quotedPrice, estimatedDays, createdAt, updatedAt
+    ) VALUES (
+      @id, @customerName, @customerEmail, @customerPhone, @yarnType, @colors,
+      @itemType, @measurements, @referenceImages, @additionalNotes, @status,
+      @quotedPrice, @estimatedDays, @createdAt, @updatedAt
+    )
+  `);
+
+  stmt.run({
+    id,
+    customerName: data.customerName || '',
+    customerEmail: data.customerEmail || '',
+    customerPhone: data.customerPhone || '',
+    yarnType: data.yarnType || 'organic-cotton',
+    colors: JSON.stringify(data.colors || []),
+    itemType: data.itemType || '',
+    measurements: JSON.stringify(data.measurements || {}),
+    referenceImages: JSON.stringify(data.referenceImages || []),
+    additionalNotes: data.additionalNotes || '',
+    status: data.status || 'submitted',
+    quotedPrice: data.quotedPrice || null,
+    estimatedDays: data.estimatedDays || null,
+    createdAt: data.createdAt || now,
+    updatedAt: data.updatedAt || now,
+  });
+
+  return getCustomOrderById(id)!;
+}
+
+export function updateCustomOrder(id: string, data: Partial<CustomOrder>): CustomOrder | null {
+  const db = getDb();
+  const existing = getCustomOrderById(id);
+  if (!existing) return null;
+
+  const merged = { ...existing, ...data };
+  const now = new Date().toISOString();
+
+  const stmt = db.prepare(`
+    UPDATE custom_orders SET
+      status = @status, quotedPrice = @quotedPrice, estimatedDays = @estimatedDays, updatedAt = @updatedAt
+    WHERE id = @id
+  `);
+
+  stmt.run({
+    id,
+    status: merged.status,
+    quotedPrice: merged.quotedPrice,
+    estimatedDays: merged.estimatedDays,
+    updatedAt: now,
+  });
+
+  return getCustomOrderById(id);
+}
+
+// ============================================================
+// SUBSCRIBERS
+// ============================================================
+
+export function getAllSubscribers(): NewsletterSubscriber[] {
+  const db = getDb();
+  return db.prepare('SELECT * FROM subscribers ORDER BY createdAt DESC').all() as NewsletterSubscriber[];
+}
+
+export function createSubscriber(data: Partial<NewsletterSubscriber>): NewsletterSubscriber {
+  const db = getDb();
+  const id = data.id || uuidv4();
+  const now = new Date().toISOString();
+
+  const stmt = db.prepare(`
+    INSERT INTO subscribers (
+      id, email, name, referralCode, referredBy, discountUsed, createdAt
+    ) VALUES (
+      @id, @email, @name, @referralCode, @referredBy, @discountUsed, @createdAt
+    )
+  `);
+
+  stmt.run({
+    id,
+    email: data.email || '',
+    name: data.name || null,
+    referralCode: data.referralCode || uuidv4().substring(0, 8).toUpperCase(),
+    referredBy: data.referredBy || null,
+    discountUsed: data.discountUsed ? 1 : 0,
+    createdAt: data.createdAt || now,
+  });
+
+  return db.prepare('SELECT * FROM subscribers WHERE id = ?').get(id) as NewsletterSubscriber;
+}
+
+// ============================================================
+// SEED EXTENSION
+// ============================================================
+
+export function seedExtraData(): number {
+  const db = getDb();
+  let seededCount = 0;
+
+  // Orders
+  const orderCount = db.prepare('SELECT COUNT(*) as count FROM orders').get() as { count: number };
+  if (orderCount.count === 0 && initialOrders.length > 0) {
+    const insertOrder = db.transaction((ords) => {
+      for (const o of ords) {
+        createOrder(o);
+      }
+    });
+    insertOrder(initialOrders);
+    console.log(`Seeded ${initialOrders.length} orders.`);
+    seededCount += initialOrders.length;
+  }
+
+  // Custom Orders
+  const customOrderCount = db.prepare('SELECT COUNT(*) as count FROM custom_orders').get() as { count: number };
+  if (customOrderCount.count === 0 && initialCustomOrders.length > 0) {
+    const insertCustom = db.transaction((cords) => {
+      for (const c of cords) {
+        createCustomOrder(c);
+      }
+    });
+    insertCustom(initialCustomOrders);
+    console.log(`Seeded ${initialCustomOrders.length} custom orders.`);
+    seededCount += initialCustomOrders.length;
+  }
+
+  // Subscribers
+  const subCount = db.prepare('SELECT COUNT(*) as count FROM subscribers').get() as { count: number };
+  if (subCount.count === 0 && initialSubscribers.length > 0) {
+    const insertSub = db.transaction((subs) => {
+      for (const s of subs) {
+        createSubscriber(s);
+      }
+    });
+    insertSub(initialSubscribers);
+    console.log(`Seeded ${initialSubscribers.length} subscribers.`);
+    seededCount += initialSubscribers.length;
+  }
+
+  return seededCount;
 }

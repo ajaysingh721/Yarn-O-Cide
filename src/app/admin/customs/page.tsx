@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   Palette,
   User,
@@ -10,9 +10,10 @@ import {
   StickyNote,
   IndianRupee,
   Clock,
+  Loader2,
 } from 'lucide-react';
 import type { CustomOrder, CustomOrderStatus } from '@/types';
-import { sampleCustomOrders, colorOptions } from '@/data';
+import { colorOptions } from '@/data';
 
 // ── Helpers ───────────────────────────────────────────────
 function formatINR(amount: number): string {
@@ -62,9 +63,23 @@ function colorLabel(colorId: string): string {
 
 // ── Page ──────────────────────────────────────────────────
 export default function CustomOrdersPage() {
-  const [customs, setCustoms] = useState<CustomOrder[]>(sampleCustomOrders);
+  const [customs, setCustoms] = useState<CustomOrder[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  const updateField = <K extends keyof CustomOrder>(
+  useEffect(() => {
+    fetch('/api/custom-orders')
+      .then(res => res.json())
+      .then(data => {
+        setCustoms(data.orders || []);
+        setLoading(false);
+      })
+      .catch(err => {
+        console.error('Failed to load custom orders', err);
+        setLoading(false);
+      });
+  }, []);
+
+  const updateField = async <K extends keyof CustomOrder>(
     id: string,
     key: K,
     value: CustomOrder[K],
@@ -72,6 +87,11 @@ export default function CustomOrdersPage() {
     setCustoms((prev) =>
       prev.map((c) => (c.id === id ? { ...c, [key]: value } : c)),
     );
+    await fetch(`/api/custom-orders/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ [key]: value }),
+    });
   };
 
   return (
@@ -88,6 +108,16 @@ export default function CustomOrdersPage() {
 
       {/* Cards */}
       <div className="space-y-4">
+        {loading && (
+          <div className="flex justify-center py-12">
+            <Loader2 className="animate-spin text-neon-pink" size={32} />
+          </div>
+        )}
+        {!loading && customs.length === 0 && (
+          <div className="card p-10 text-center text-text-muted">
+            No custom orders found.
+          </div>
+        )}
         {customs.map((order) => (
           <div key={order.id} className="card p-5 sm:p-6 space-y-5">
             {/* Header row */}

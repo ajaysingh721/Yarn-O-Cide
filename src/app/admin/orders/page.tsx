@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import {
   ChevronDown,
@@ -9,9 +9,9 @@ import {
   MapPin,
   CreditCard,
   Truck,
+  Loader2,
 } from 'lucide-react';
 import type { Order, OrderStatus } from '@/types';
-import { sampleOrders } from '@/data';
 
 // ── Helpers ───────────────────────────────────────────────
 function formatINR(amount: number): string {
@@ -55,7 +55,21 @@ const PAYMENT_LABELS: Record<string, string> = {
 export default function OrdersPage() {
   const [filter, setFilter] = useState<OrderStatus | 'all'>('all');
   const [expandedId, setExpandedId] = useState<string | null>(null);
-  const [orders, setOrders] = useState<Order[]>(sampleOrders);
+  const [orders, setOrders] = useState<Order[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch('/api/orders')
+      .then(res => res.json())
+      .then(data => {
+        setOrders(data.orders || []);
+        setLoading(false);
+      })
+      .catch(err => {
+        console.error('Failed to load orders', err);
+        setLoading(false);
+      });
+  }, []);
 
   const filtered =
     filter === 'all' ? orders : orders.filter((o) => o.status === filter);
@@ -63,16 +77,26 @@ export default function OrdersPage() {
   const toggleExpand = (id: string) =>
     setExpandedId((prev) => (prev === id ? null : id));
 
-  const updateStatus = (orderId: string, newStatus: OrderStatus) => {
+  const updateStatus = async (orderId: string, newStatus: OrderStatus) => {
     setOrders((prev) =>
       prev.map((o) => (o.id === orderId ? { ...o, status: newStatus } : o)),
     );
+    await fetch(`/api/orders/${orderId}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status: newStatus }),
+    });
   };
 
-  const updateTracking = (orderId: string, trackingId: string) => {
+  const updateTracking = async (orderId: string, trackingId: string) => {
     setOrders((prev) =>
       prev.map((o) => (o.id === orderId ? { ...o, trackingId } : o)),
     );
+    await fetch(`/api/orders/${orderId}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ trackingId }),
+    });
   };
 
   return (
@@ -109,7 +133,12 @@ export default function OrdersPage() {
 
       {/* Orders list */}
       <div className="space-y-3">
-        {filtered.length === 0 && (
+        {loading && (
+          <div className="flex justify-center py-12">
+            <Loader2 className="animate-spin text-neon-pink" size={32} />
+          </div>
+        )}
+        {!loading && filtered.length === 0 && (
           <div className="card p-10 text-center">
             <Package size={40} className="mx-auto text-text-muted mb-3" />
             <p className="text-text-secondary">No orders found for this filter.</p>

@@ -24,13 +24,13 @@ export async function POST(request: Request) {
     // Generate unique filename
     const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
     const extension = file.name.split('.').pop() || 'png';
-    const filename = `\${uniqueSuffix}.\${extension}`;
+    const filename = `${uniqueSuffix}.${extension}`;
     
     // Save file
     const filePath = path.join(uploadDir, filename);
     fs.writeFileSync(filePath, buffer);
     
-    const url = `/uploads/products/\${filename}`;
+    const url = `/uploads/products/${filename}`;
     
     return Response.json({ url, success: true });
   } catch (error: any) {

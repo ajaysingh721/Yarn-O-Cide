@@ -1,8 +1,8 @@
 'use client';
 
-import { Users, UserPlus, Download, Check, X } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Users, UserPlus, Download, Check, X, Loader2 } from 'lucide-react';
 import type { NewsletterSubscriber } from '@/types';
-import { sampleSubscribers } from '@/data';
 
 // ── Helpers ───────────────────────────────────────────────
 function formatDate(iso: string): string {
@@ -43,7 +43,22 @@ function exportCSV(subscribers: NewsletterSubscriber[]) {
 
 // ── Page ──────────────────────────────────────────────────
 export default function SubscribersPage() {
-  const subscribers = sampleSubscribers;
+  const [subscribers, setSubscribers] = useState<NewsletterSubscriber[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch('/api/newsletter')
+      .then(res => res.json())
+      .then(data => {
+        setSubscribers(data.subscribers || []);
+        setLoading(false);
+      })
+      .catch(err => {
+        console.error('Failed to load subscribers', err);
+        setLoading(false);
+      });
+  }, []);
+
   const referredCount = subscribers.filter((s) => s.referredBy).length;
 
   return (
@@ -120,7 +135,21 @@ export default function SubscribersPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
-              {subscribers.map((sub) => (
+              {loading && (
+                <tr>
+                  <td colSpan={6} className="py-12 text-center">
+                    <Loader2 className="animate-spin text-neon-pink mx-auto" size={32} />
+                  </td>
+                </tr>
+              )}
+              {!loading && subscribers.length === 0 && (
+                <tr>
+                  <td colSpan={6} className="py-12 text-center text-text-muted">
+                    No subscribers found.
+                  </td>
+                </tr>
+              )}
+              {!loading && subscribers.map((sub) => (
                 <tr
                   key={sub.id}
                   className="hover:bg-surface-hover/30 transition-colors"

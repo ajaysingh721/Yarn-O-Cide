@@ -1,11 +1,13 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import {
   IndianRupee,
   ShoppingBag,
   TrendingUp,
   Users,
   ArrowUpRight,
+  Loader2,
 } from 'lucide-react';
 import {
   AreaChart,
@@ -23,55 +25,11 @@ import {
   Legend,
 } from 'recharts';
 import type { AdminStats } from '@/types';
-import { adminStats } from '@/data';
 
 // ── Helpers ───────────────────────────────────────────────
 function formatINR(amount: number): string {
   return '₹' + amount.toLocaleString('en-IN');
 }
-
-// ── Stat cards config ─────────────────────────────────────
-const statCards: {
-  label: string;
-  value: string;
-  trend: string;
-  icon: typeof IndianRupee;
-  accent: string;
-  iconBg: string;
-}[] = [
-  {
-    label: 'Total Revenue',
-    value: formatINR(adminStats.totalRevenue),
-    trend: '+12.5%',
-    icon: IndianRupee,
-    accent: 'border-neon-pink/40',
-    iconBg: 'bg-neon-pink/15 text-neon-pink',
-  },
-  {
-    label: 'Total Orders',
-    value: adminStats.totalOrders.toLocaleString('en-IN'),
-    trend: '+8.2%',
-    icon: ShoppingBag,
-    accent: 'border-gold/40',
-    iconBg: 'bg-gold/15 text-gold',
-  },
-  {
-    label: 'Avg Order Value',
-    value: formatINR(adminStats.averageOrderValue),
-    trend: '+3.7%',
-    icon: TrendingUp,
-    accent: 'border-success/40',
-    iconBg: 'bg-success/15 text-success',
-  },
-  {
-    label: 'Subscribers',
-    value: adminStats.totalSubscribers.toLocaleString('en-IN'),
-    trend: '+15.1%',
-    icon: Users,
-    accent: 'border-info/40',
-    iconBg: 'bg-info/15 text-info',
-  },
-];
 
 // ── Chart color palette ───────────────────────────────────
 const PIE_COLORS = ['#ffaa00', '#FF007F', '#00d68f'];
@@ -97,6 +55,58 @@ function RevenueTooltip({
 
 // ── Page component ────────────────────────────────────────
 export default function AdminDashboardPage() {
+  const [adminStats, setAdminStats] = useState<AdminStats | null>(null);
+
+  useEffect(() => {
+    fetch('/api/admin/stats')
+      .then(res => res.json())
+      .then(data => setAdminStats(data))
+      .catch(console.error);
+  }, []);
+
+  if (!adminStats) {
+    return (
+      <div className="flex items-center justify-center min-h-[50vh]">
+        <Loader2 className="animate-spin text-neon-pink" size={40} />
+      </div>
+    );
+  }
+
+  const statCards = [
+    {
+      label: 'Total Revenue',
+      value: formatINR(adminStats.totalRevenue),
+      trend: '+12.5%',
+      icon: IndianRupee,
+      accent: 'border-neon-pink/40',
+      iconBg: 'bg-neon-pink/15 text-neon-pink',
+    },
+    {
+      label: 'Total Orders',
+      value: adminStats.totalOrders.toLocaleString('en-IN'),
+      trend: '+8.2%',
+      icon: ShoppingBag,
+      accent: 'border-gold/40',
+      iconBg: 'bg-gold/15 text-gold',
+    },
+    {
+      label: 'Avg Order Value',
+      value: formatINR(adminStats.averageOrderValue),
+      trend: '+3.7%',
+      icon: TrendingUp,
+      accent: 'border-success/40',
+      iconBg: 'bg-success/15 text-success',
+    },
+    {
+      label: 'Subscribers',
+      value: adminStats.totalSubscribers.toLocaleString('en-IN'),
+      trend: '+15.1%',
+      icon: Users,
+      accent: 'border-info/40',
+      iconBg: 'bg-info/15 text-info',
+    },
+  ];
+
   return (
     <div className="space-y-6">
       {/* Stat cards */}

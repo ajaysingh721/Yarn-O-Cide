@@ -37,6 +37,7 @@ export default function StepReview() {
   const [name, setName] = useState(customerName);
   const [email, setEmail] = useState(customerEmail);
   const [phone, setPhone] = useState(customerPhone);
+  const [submitError, setSubmitError] = useState('');
 
   const yarnLabel =
     yarnOptions.find((y) => y.id === yarnType)?.name ?? yarnType ?? '—';
@@ -54,8 +55,13 @@ export default function StepReview() {
     name.trim() !== '' && email.trim() !== '' && phone.trim() !== '';
 
   const handleSubmit = async () => {
+    setSubmitError('');
     setCustomerInfo(name.trim(), email.trim(), phone.trim());
-    await submit();
+    try {
+      await submit();
+    } catch (err) {
+      setSubmitError(err instanceof Error ? err.message : 'Submission failed. Please try again.');
+    }
   };
 
   /* ---------------------------------------------------------------- */
@@ -213,23 +219,30 @@ export default function StepReview() {
           </button>
         )}
 
-        <button
-          type="button"
-          onClick={handleSubmit}
-          disabled={!canSubmit || isSubmitting}
-          className={`btn-primary w-full sm:w-auto px-10 flex items-center justify-center gap-2 ${
-            !canSubmit || isSubmitting ? 'opacity-50 cursor-not-allowed' : ''
-          }`}
-        >
-          {isSubmitting ? (
-            <>
-              <Loader2 className="h-5 w-5 animate-spin" />
-              Submitting…
-            </>
-          ) : (
-            'Submit Custom Order'
+        <div className="flex flex-col sm:w-auto w-full gap-2">
+          {submitError && (
+            <p className="text-red-400 text-sm p-3 bg-red-900/20 rounded-lg border border-red-500/30">
+              {submitError}
+            </p>
           )}
-        </button>
+          <button
+            type="button"
+            onClick={handleSubmit}
+            disabled={!canSubmit || isSubmitting}
+            className={`btn-primary px-10 flex items-center justify-center gap-2 ${
+              !canSubmit || isSubmitting ? 'opacity-50 cursor-not-allowed' : ''
+            }`}
+          >
+            {isSubmitting ? (
+              <>
+                <Loader2 className="h-5 w-5 animate-spin" />
+                Submitting…
+              </>
+            ) : (
+              'Submit Custom Order'
+            )}
+          </button>
+        </div>
       </div>
     </div>
   );

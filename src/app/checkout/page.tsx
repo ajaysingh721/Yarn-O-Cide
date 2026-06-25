@@ -20,6 +20,8 @@ export default function CheckoutPage() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [orderId, setOrderId] = useState('');
 
+  const [orderError, setOrderError] = useState('');
+
   useEffect(() => {
     setMounted(true);
   }, []);
@@ -66,13 +68,20 @@ export default function CheckoutPage() {
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
-    
-    // Simulate pincode lookup
+
     if (name === 'pincode' && value.length === 6) {
-      // In a real app, we'd fetch from /api/delivery
-      const date = new Date();
-      date.setDate(date.getDate() + 4);
-      setDeliveryEstimate(date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }));
+      fetch(`/api/delivery?pincode=${value}`)
+        .then(r => r.json())
+        .then(data => {
+          if (data.estimatedDeliveryDate) {
+            const date = new Date(data.estimatedDeliveryDate);
+            setDeliveryEstimate(date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }));
+          }
+        })
+        .catch(() => {
+          // If delivery API fails, silently skip the estimate
+          setDeliveryEstimate('');
+        });
     }
   };
 
@@ -106,7 +115,12 @@ export default function CheckoutPage() {
       });
       
       const data = await response.json();
-      
+
+      if (!response.ok) {
+        setOrderError(data.error || 'Order placement failed. Please try again.');
+        return;
+      }
+
       if (data.success) {
         setOrderId(data.order.id);
         clearCart();
@@ -114,10 +128,7 @@ export default function CheckoutPage() {
       }
     } catch (error) {
       console.error('Checkout failed', error);
-      // Fallback for demo
-      setOrderId(`ORD-${Date.now()}`);
-      clearCart();
-      setStep(3);
+      setOrderError('Something went wrong. Please check your connection and try again.');
     } finally {
       setIsProcessing(false);
     }
@@ -330,8 +341,13 @@ export default function CheckoutPage() {
                     </div>
                     
                     <div className="mt-8">
+                      {orderError && (
+                        <p className="text-red-400 text-sm mb-4 p-3 bg-red-900/20 rounded-lg border border-red-500/30">
+                          {orderError}
+                        </p>
+                      )}
                       <button 
-                        onClick={handlePlaceOrder} 
+                        onClick={() => { setOrderError(''); handlePlaceOrder(); }} 
                         disabled={isProcessing}
                         className="btn-primary w-full flex justify-center items-center gap-2 py-4 text-lg shadow-[0_0_20px_rgba(255,0,127,0.4)]"
                       >

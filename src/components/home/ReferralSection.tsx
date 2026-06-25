@@ -3,29 +3,37 @@
 import { useState } from 'react';
 import { Share2, Copy, Check, Users, Gift, ArrowRight } from 'lucide-react';
 
-function generateReferralLink(email: string): string {
-  const slug = email.split('@')[0].replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 8);
-  const rand = Math.random().toString(36).substring(2, 5).toUpperCase();
-  return `https://yarnocide.com/ref/${slug}${rand}`;
-}
-
 export default function ReferralSection() {
   const [email, setEmail] = useState('');
   const [referralLink, setReferralLink] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [stats, setStats] = useState({ referrals: 0, discount: 0 });
 
-  // Mock stats
-  const mockStats = {
-    referrals: 3,
-    discount: 450,
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) return;
-    setReferralLink(generateReferralLink(email));
-    setSubmitted(true);
+    setIsLoading(true);
+    setError('');
+
+    try {
+      const res = await fetch('/api/referral', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to generate referral link');
+      setReferralLink(data.link);
+      setStats({ referrals: data.totalReferrals ?? 0, discount: data.discountEarned ?? 0 });
+      setSubmitted(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const copyLink = async () => {
@@ -65,26 +73,30 @@ export default function ReferralSection() {
 
         {!submitted ? (
           /* Email form */
-          <form
-            onSubmit={handleSubmit}
-            className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
-          >
-            <input
-              type="email"
-              placeholder="Enter your email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="input-field text-sm flex-1"
-            />
-            <button
-              type="submit"
-              className="btn-primary flex items-center justify-center gap-2 whitespace-nowrap"
+          <>
+            <form
+              onSubmit={handleSubmit}
+              className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
             >
-              Get Referral Link
-              <ArrowRight size={16} />
-            </button>
-          </form>
+              <input
+                type="email"
+                placeholder="Enter your email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="input-field text-sm flex-1"
+              />
+              <button
+                type="submit"
+                disabled={isLoading}
+                className="btn-primary flex items-center justify-center gap-2 whitespace-nowrap disabled:opacity-60"
+              >
+                {isLoading ? 'Generating…' : 'Get Referral Link'}
+                {!isLoading && <ArrowRight size={16} />}
+              </button>
+            </form>
+            {error && <p className="text-red-400 text-sm mt-3">{error}</p>}
+          </>
         ) : (
           /* Referral info */
           <div className="space-y-6">
@@ -114,7 +126,7 @@ export default function ReferralSection() {
               <div className="card p-4 text-center">
                 <Users size={20} className="text-neon-pink mx-auto mb-2" />
                 <p className="text-2xl font-heading font-bold text-white">
-                  {mockStats.referrals}
+                  {stats.referrals}
                 </p>
                 <p className="text-text-muted text-xs uppercase tracking-wider">
                   Referrals
@@ -123,7 +135,7 @@ export default function ReferralSection() {
               <div className="card p-4 text-center">
                 <Gift size={20} className="text-gold mx-auto mb-2" />
                 <p className="text-2xl font-heading font-bold text-gold">
-                  ₹{mockStats.discount}
+                  ₹{stats.discount}
                 </p>
                 <p className="text-text-muted text-xs uppercase tracking-wider">
                   Earned

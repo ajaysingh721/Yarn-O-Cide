@@ -40,7 +40,7 @@ export default function InventoryPage() {
       const res = await fetch('/api/products/seed', { method: 'POST' });
       const data = await res.json();
       if (data.count > 0) {
-        showToast(`Seeded \${data.count} products`, 'success');
+        showToast(`Seeded ${data.count} products`, 'success');
         fetchProducts();
       }
     } catch (err) {
@@ -70,7 +70,7 @@ export default function InventoryPage() {
     if (!deletingId) return;
     
     try {
-      const res = await fetch(`/api/products/\${deletingId}`, {
+      const res = await fetch(`/api/products/${deletingId}`, {
         method: 'DELETE',
       });
       
@@ -184,12 +184,12 @@ export default function InventoryPage() {
                     <td className="px-6 py-4 capitalize">{product.category.replace(/-/g, ' ')}</td>
                     <td className="px-6 py-4 text-white font-medium">₹{product.price}</td>
                     <td className="px-6 py-4">
-                      <span className={`font-bold \${product.stockCount < 5 ? 'text-warning' : 'text-success'}`}>
+                      <span className={`font-bold ${product.stockCount < 5 ? 'text-warning' : 'text-success'}`}>
                         {product.stockCount} in stock
                       </span>
                     </td>
                     <td className="px-6 py-4">
-                      <span className={`px-2.5 py-1 rounded-full text-xs font-semibold \${
+                      <span className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
                         product.inStock ? 'bg-success/10 text-success' : 'bg-error/10 text-error'
                       }`}>
                         {product.inStock ? 'Active' : 'Out of Stock'}

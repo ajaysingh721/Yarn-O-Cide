@@ -1,8 +1,7 @@
 import { NextResponse } from 'next/server';
+import { createOrder, getAllOrders } from '@/lib/db';
 
-// In production, this would integrate with a database
-// For now, we store orders in memory (resets on server restart)
-const orders: Record<string, unknown>[] = [];
+export const dynamic = 'force-dynamic';
 
 export async function POST(request: Request) {
   try {
@@ -30,50 +29,22 @@ export async function POST(request: Request) {
     const total = subtotal + shipping;
 
     // Generate order
-    const order = {
-      id: `ORD-${Date.now()}`,
+    const orderData = {
       items,
       subtotal,
       shipping,
       discount: 0,
       totalAmount: total,
-      status: 'pending',
+      status: 'pending' as const,
       paymentMethod,
-      paymentStatus: paymentMethod === 'cod' ? 'pending' : 'completed',
+      paymentStatus: (paymentMethod === 'cod' ? 'pending' : 'completed') as 'pending' | 'completed',
       shippingAddress,
       customerEmail,
       customerPhone,
       estimatedDelivery: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
     };
 
-    orders.push(order);
-
-    // ============================================
-    // PAYMENT GATEWAY INTEGRATION STUB
-    // ============================================
-    // Razorpay Integration:
-    // const razorpay = new Razorpay({
-    //   key_id: process.env.RAZORPAY_KEY_ID!,
-    //   key_secret: process.env.RAZORPAY_KEY_SECRET!,
-    // });
-    // const razorpayOrder = await razorpay.orders.create({
-    //   amount: total * 100, // Razorpay expects paise
-    //   currency: 'INR',
-    //   receipt: order.id,
-    //   payment_capture: true,
-    // });
-    //
-    // Stripe Integration:
-    // const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
-    // const paymentIntent = await stripe.paymentIntents.create({
-    //   amount: total * 100,
-    //   currency: 'inr',
-    //   metadata: { orderId: order.id },
-    //   payment_method_types: ['card', 'upi'],
-    // });
-    // ============================================
+    const order = createOrder(orderData);
 
     return NextResponse.json({
       success: true,
@@ -84,12 +55,13 @@ export async function POST(request: Request) {
         status: order.status,
       },
     });
-  } catch {
+  } catch (err: any) {
+    console.error(err);
     return NextResponse.json({ error: 'Failed to create order' }, { status: 500 });
   }
 }
 
 export async function GET() {
-  // In production, this would be protected by admin auth
+  const orders = getAllOrders();
   return NextResponse.json({ orders, total: orders.length });
 }
