@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Yarn-o-Cide Monorepo
 
-## Getting Started
+This root now contains two clearly separated projects:
 
-First, run the development server:
+- `yarnocide-admin-web`: Next.js web storefront + admin panel
+- `yarnocide-admin-mobile`: Expo React Native Android app for admin management
+
+## Project Layout
+
+- `src/` and related root files: web project
+- `yarnocide-admin-mobile/`: mobile admin project
+
+## Web (yarnocide-admin-web)
+
+Start the web app:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Web app runs on `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Mobile (yarnocide-admin-mobile)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Install mobile dependencies:
 
-## Learn More
+```bash
+npm run install:mobile
+```
 
-To learn more about Next.js, take a look at the following resources:
+Start Expo:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run dev:mobile
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Run Android build:
 
-## Deploy on Vercel
+```bash
+npm run android:mobile
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Configure mobile API base URL in `yarnocide-admin-mobile/.env` from `yarnocide-admin-mobile/.env.example`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Mobile Admin Features
+
+- Dashboard analytics
+- Inventory management (list/create/edit/delete)
+- Product image upload
+- Orders management (status + tracking)
+- Custom orders management (status + quote + ETA)
+- Subscribers management + CSV export
