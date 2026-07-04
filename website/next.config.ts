@@ -8,8 +8,10 @@ const nextConfig: NextConfig = {
         source: '/health',
         destination: '/api/health', // Ensure this points to a simple static json if needed
       },
+
     ];
   },
+  crossOrigin: 'anonymous',
 };
 
 export default nextConfig;

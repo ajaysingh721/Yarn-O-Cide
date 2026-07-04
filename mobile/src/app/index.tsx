@@ -1,18 +1,21 @@
+import { getAdminStats } from '@/api/client';
+import { SectionCard } from '@/components/SectionCard';
+import { Colors, Spacing } from '@/constants/theme';
+import { AdminStats } from '@/types';
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { getAdminStats } from '../api/client';
-import { SectionCard } from '../components/SectionCard';
-import { AdminStats } from '../types';
+import { ActivityIndicator, RefreshControl, ScrollView, StyleSheet, Text, useColorScheme, View } from 'react-native';
 
 function inr(value: number) {
   return `Rs ${value.toLocaleString('en-IN')}`;
 }
 
-export function DashboardScreen() {
+export default function DashboardScreen() {
   const [stats, setStats] = useState<AdminStats | null>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState('');
+  const scheme = useColorScheme();
+  const colors = Colors[scheme === 'dark' ? 'dark' : 'light'];
 
   const load = useCallback(async () => {
     try {
@@ -33,7 +36,7 @@ export function DashboardScreen() {
 
   if (loading) {
     return (
-      <View style={styles.centered}>
+      <View style={[styles.centered, { backgroundColor: colors.background }]}>
         <ActivityIndicator size="large" color="#e11d48" />
       </View>
     );
@@ -41,11 +44,16 @@ export function DashboardScreen() {
 
   return (
     <ScrollView
-      contentContainerStyle={styles.container}
-      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => {
-        setRefreshing(true);
-        load();
-      }} />}
+      contentContainerStyle={[styles.container, { backgroundColor: colors.background }]}
+      refreshControl={
+        <RefreshControl
+          refreshing={refreshing}
+          onRefresh={() => {
+            setRefreshing(true);
+            load();
+          }}
+        />
+      }
     >
       {error ? <Text style={styles.error}>{error}</Text> : null}
 
@@ -77,24 +85,24 @@ export function DashboardScreen() {
 }
 
 function MetricRow({ label, value }: { label: string; value: string }) {
+  const scheme = useColorScheme();
+  const colors = Colors[scheme === 'dark' ? 'dark' : 'light'];
   return (
-    <View style={styles.row}>
-      <Text style={styles.label}>{label}</Text>
-      <Text style={styles.value}>{value}</Text>
+    <View style={[styles.row, { borderBottomColor: colors.backgroundSelected }]}>
+      <Text style={[styles.label, { color: colors.textSecondary }]}>{label}</Text>
+      <Text style={[styles.value, { color: colors.text }]}>{value}</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    padding: 14,
-    backgroundColor: '#f8fafc',
+    padding: Spacing.three,
   },
   centered: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#f8fafc',
   },
   error: {
     color: '#b42318',
@@ -105,15 +113,12 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 7,
     borderBottomWidth: 1,
-    borderBottomColor: '#f2f4f7',
   },
   label: {
-    color: '#344054',
     fontSize: 14,
     flex: 1,
   },
   value: {
-    color: '#101828',
     fontWeight: '700',
     marginLeft: 10,
   },

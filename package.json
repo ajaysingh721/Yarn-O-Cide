@@ -10,5 +10,6 @@
     "dev:mobile": "npm --prefix mobile run start",
     "android": "npm --prefix mobile run android",
     "install:all": "npm --prefix website install && npm --prefix mobile install"
-  }
+  },
+  "devDependencies": {}
 }
