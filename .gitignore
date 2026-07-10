@@ -51,3 +51,4 @@ website/next-env.d.ts
 
 # sqlite database
 website/data.db
+data.db

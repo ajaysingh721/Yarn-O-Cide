@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  serverExternalPackages: ['better-sqlite3'],
   async rewrites() {
     return [
       {
@@ -13,9 +12,6 @@ const nextConfig: NextConfig = {
   },
   crossOrigin: 'anonymous',
   output: 'standalone',
-  experimental: {
-    serverComponentsExternalPackages: ['better-sqlite3'],
-  },
 };
 
 export default nextConfig;
