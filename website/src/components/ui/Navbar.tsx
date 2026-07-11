@@ -37,6 +37,7 @@ export default function Navbar() {
   const navLinks = [
     { label: 'Shop', href: '/shop' },
     { label: 'Customs', href: '/customs' },
+    { label: 'Yarn Guide', href: '/yarn-guide' },
     { label: 'About', href: '/about' },
   ];
 
