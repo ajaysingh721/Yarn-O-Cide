@@ -540,16 +540,16 @@ export const reviews: Review[] = [
 // ACTIVE CAMPAIGN
 // ============================================================
 export const activeCampaign: Campaign = {
-  id: 'c1',
-  title: 'NEON DIWALI DROP',
-  tagline: 'Tradition Gets a Glow-Up ✨',
-  description: 'Limited-edition festival collection fusing ancient Diwali motifs with neon cyberpunk aesthetics. Each piece handcrafted. Once they\'re gone, they\'re GONE.',
+  id: 'c2',
+  title: 'MONSOON MEGA SALE',
+  tagline: 'Rainy Season. Hot Deals. Handmade Vibes. 🌧️',
+  description: 'July is here and so are our biggest discounts of the season! Shop our bestselling crochet pieces — from statement jewelry to adorable amigurumis — at 15% off. Plus: get your Rakhi gifts sorted early. Limited stock. Rain or shine, these fly fast.',
   bannerImage: '/images/brand/hero-banner.png',
-  startDate: '2026-10-15',
-  endDate: '2026-11-15',
-  discountPercent: 20,
+  startDate: '2026-07-10',
+  endDate: '2026-08-05',
+  discountPercent: 15,
   isActive: true,
-  products: ['p1', 'p3', 'p5', 'p7'],
+  products: ['p4', 'p2', 'p8', 'p9'],
 };
 
 // ============================================================
