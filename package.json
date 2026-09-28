@@ -1,15 +1,32 @@
 {
   "name": "yarn-o-cide",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "npm --prefix website run dev",
-    "build": "npm --prefix website run build",
-    "start": "npm --prefix website run start",
-    "lint": "npm --prefix website run lint && npm --prefix mobile run lint",
-    "dev:mobile": "npm --prefix mobile run start",
-    "android": "npm --prefix mobile run android",
-    "install:all": "npm --prefix website install && npm --prefix mobile install"
+    "dev": "next dev",
+    "build": "next build && node -e \"const fs=require('fs');if(fs.existsSync('data.db')){fs.copyFileSync('data.db','../data.db');console.log('Copied data.db to ../data.db')}else{console.log('data.db not found, skipping copy')}\"",
+    "start": "next start",
+    "lint": "eslint"
   },
-  "devDependencies": {}
+  "dependencies": {
+    "better-sqlite3": "^12.11.1",
+    "lucide-react": "^1.17.0",
+    "next": "16.2.7",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "recharts": "^3.8.1",
+    "uuid": "^14.0.0",
+    "zustand": "^5.0.14"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.7",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
 }
