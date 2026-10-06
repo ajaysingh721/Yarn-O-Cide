@@ -1,52 +1,169 @@
-# Yarn-o-Cide Monorepo
+# Yarn-o-Cide
 
-This root now contains two clearly separated projects:
+Yarn-o-Cide is a full-stack Next.js storefront and admin dashboard for a handmade crochet / yarn brand. The app includes product browsing, cart flow, custom order requests, subscriber/referral tracking, and admin analytics for products, orders, and revenue.
 
-- `yarnocide-admin-web`: Next.js web storefront + admin panel
-- `yarnocide-admin-mobile`: Expo React Native Android app for admin management
+## Overview
 
-## Project Layout
+This repository is a single Next.js application, not a multi-project monorepo. It contains:
 
-- `src/` and related root files: web project
-- `yarnocide-admin-mobile/`: mobile admin project
+- A customer storefront with product catalog, product detail pages, checkout flow, and custom order form
+- An admin panel for dashboard analytics, inventory management, order tracking, and subscriber management
+- A local SQLite database (`data.db`) seeded with sample catalog and order data
+- API routes for storefront functionality and admin operations
 
-## Web (yarnocide-admin-web)
+## Tech stack
 
-Start the web app:
+- Next.js 16
+- React 19
+- TypeScript
+- Tailwind CSS
+- SQLite via `better-sqlite3`
+- Prisma schema included for future database migration work
+- Recharts for analytics dashboards
+
+## Project structure
+
+```text
+.
+├── AGENTS.md
+├── CLAUDE.md
+├── README.md
+├── data.db
+├── deploy.sh
+├── eslint.config.mjs
+├── next-env.d.ts
+├── next.config.ts
+├── package.json
+├── package-lock.json
+├── postcss.config.mjs
+├── prisma/
+│   └── schema.prisma
+├── public/
+│   ├── file.svg
+│   ├── globe.svg
+│   ├── next.svg
+│   ├── vercel.svg
+│   ├── window.svg
+│   ├── images/
+│   │   ├── brand/
+│   │   └── products/
+│   └── uploads/
+│       └── products/
+├── src/
+│   ├── app/
+│   │   ├── about/
+│   │   ├── admin/
+│   │   ├── api/
+│   │   ├── checkout/
+│   │   ├── customs/
+│   │   ├── health/
+│   │   ├── shop/
+│   │   ├── yarn-guide/
+│   │   ├── favicon.ico
+│   │   ├── globals.css
+│   │   ├── layout.tsx
+│   │   └── page.tsx
+│   ├── components/
+│   │   ├── admin/
+│   │   ├── customs/
+│   │   ├── home/
+│   │   ├── ui/
+│   │   └── ProductDetailClient.tsx
+│   ├── data/
+│   │   └── index.ts
+│   ├── hooks/
+│   │   └── use-store.ts
+│   ├── lib/
+│   │   ├── db.ts
+│   │   └── utils.ts
+│   ├── stores/
+│   │   ├── cart-store.ts
+│   │   └── custom-order-store.ts
+│   ├── types/
+│   │   └── index.ts
+│   └── ...
+├── tsconfig.json
+├── vercel.json
+└── .gitignore
+```
+
+## Key application areas
+
+### Storefront
+- Home page and shop catalog: `src/app/page.tsx`, `src/app/shop/page.tsx`
+- Product detail pages: `src/app/shop/[slug]/page.tsx`
+- Cart and checkout flow: `src/components/ui/CartDrawer.tsx`, `src/app/checkout/page.tsx`
+- Custom order form: `src/app/customs/page.tsx`, `src/components/customs/`
+
+### Admin dashboard
+- Dashboard overview: `src/app/admin/page.tsx`
+- Inventory management: `src/app/admin/inventory/page.tsx`
+- Orders management: `src/app/admin/orders/page.tsx`
+- Custom orders management: `src/app/admin/customs/page.tsx`
+- Subscribers management: `src/app/admin/subscribers/page.tsx`
+
+### API layer
+- Product APIs: `src/app/api/products/**`
+- Order APIs: `src/app/api/orders/**`
+- Custom order APIs: `src/app/api/custom-orders/**`
+- Upload API: `src/app/api/upload/**`
+- Newsletter API: `src/app/api/newsletter/**`
+- Admin stats: `src/app/api/admin/stats/route.ts`
+- Health route: `src/app/api/health/route.ts`
+
+### Data layer
+- SQLite database bootstrap and CRUD helpers: `src/lib/db.ts`
+- Product and app data definitions: `src/data/index.ts`
+- Prisma schema for relational modeling: `prisma/schema.prisma`
+
+## Getting started
+
+### 1) Install dependencies
+
+```bash
+npm install
+```
+
+### 2) Run the app locally
 
 ```bash
 npm run dev
 ```
 
-Web app runs on `http://localhost:3000`.
+Then open:
 
-## Mobile (yarnocide-admin-mobile)
-
-Install mobile dependencies:
-
-```bash
-npm run install:mobile
+```text
+http://localhost:3000
 ```
 
-Start Expo:
+## Useful scripts
 
 ```bash
-npm run dev:mobile
+npm run dev      # start Next.js development server
+npm run build    # production build
+npm run start    # run production server
+npm run lint     # run ESLint checks
 ```
 
-Run Android build:
+## Database
 
-```bash
-npm run android:mobile
+The app uses SQLite via `better-sqlite3` and stores data in the repository root file:
+
+```text
+data.db
 ```
 
-Configure mobile API base URL in `yarnocide-admin-mobile/.env` from `yarnocide-admin-mobile/.env.example`.
+A seeded dataset is created automatically when the database is first initialized. The database logic lives in:
 
-## Mobile Admin Features
+- `src/lib/db.ts`
+- `src/data/index.ts`
 
-- Dashboard analytics
-- Inventory management (list/create/edit/delete)
-- Product image upload
-- Orders management (status + tracking)
-- Custom orders management (status + quote + ETA)
-- Subscribers management + CSV export
+## Notes
+
+- The repo includes a `prisma/schema.prisma`, but the current app is primarily configured around SQLite and the app-level database helpers.
+- Static assets and product imagery are stored under `public/images` and `public/uploads`.
+- The project is structured as a single application with customer-facing routes and an admin area under `src/app`.
+
+## License
+
+This repository does not currently include a license file in the root. If you plan to publish or distribute the project, add an appropriate license before release.
