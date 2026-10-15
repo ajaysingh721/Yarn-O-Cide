@@ -47,8 +47,8 @@ export default function StepYarnSelection() {
                 relative group text-left p-6 rounded-xl border-2 transition-all duration-300
                 ${
                   isSelected
-                    ? 'neon-border bg-neon-pink/5 scale-[1.02]'
-                    : 'border-border bg-surface hover:border-neon-pink/30 hover:scale-[1.02] hover:shadow-lg hover:shadow-neon-pink-glow/10'
+                    ? 'border-neon-pink bg-neon-pink/5'
+                    : 'border-border bg-surface hover:border-neon-pink/30'
                 }
               `}
             >

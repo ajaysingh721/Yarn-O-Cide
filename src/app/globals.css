@@ -1,39 +1,38 @@
 @import "tailwindcss";
 
 @theme {
-  --color-obsidian: #121212;
-  --color-obsidian-light: #1a1a2e;
-  --color-obsidian-lighter: #16213e;
-  --color-neon-pink: #FF007F;
-  --color-neon-pink-dark: #cc0066;
-  --color-neon-pink-light: #ff3399;
-  --color-neon-pink-glow: rgba(255, 0, 127, 0.3);
-  --color-gold: #D4AF37;
-  --color-gold-dark: #b8960c;
-  --color-gold-light: #e8c547;
-  --color-gold-glow: rgba(212, 175, 55, 0.3);
-  --color-surface: #1e1e2e;
-  --color-surface-hover: #2a2a3e;
-  --color-surface-active: #333350;
-  --color-border: #2a2a3e;
-  --color-border-light: #3a3a4e;
-  --color-text-primary: #FFFFFF;
-  --color-text-secondary: #a0a0b0;
-  --color-text-muted: #6b6b7b;
-  --color-success: #00d68f;
-  --color-warning: #ffaa00;
-  --color-error: #ff3d71;
-  --color-info: #0095ff;
-  --color-marigold: #FFA500;
-  --color-kumkum: #DC143C;
-  --color-peacock: #00CED1;
-  --color-indigo: #4B0082;
+  --color-obsidian: #211e19;
+  --color-obsidian-light: #29251f;
+  --color-obsidian-lighter: #332d25;
+  --color-neon-pink: #b7775d;
+  --color-neon-pink-dark: #995c47;
+  --color-neon-pink-light: #cc9478;
+  --color-neon-pink-glow: rgba(183, 119, 93, 0.12);
+  --color-gold: #c0a16d;
+  --color-gold-dark: #a68958;
+  --color-gold-light: #d2b783;
+  --color-gold-glow: rgba(192, 161, 109, 0.12);
+  --color-surface: #302b24;
+  --color-surface-hover: #3a332a;
+  --color-surface-active: #443b31;
+  --color-border: #494137;
+  --color-border-light: #5b5044;
+  --color-text-primary: #f4eee4;
+  --color-text-secondary: #c7bcad;
+  --color-text-muted: #958a7b;
+  --color-success: #9ba987;
+  --color-warning: #c5a16b;
+  --color-error: #c47c70;
+  --color-info: #9aabb0;
+  --color-marigold: #c69a67;
+  --color-kumkum: #b97769;
+  --color-peacock: #84988b;
+  --color-indigo: #8d8299;
 
-  --font-heading: 'Outfit', system-ui, sans-serif;
+  --font-heading: Georgia, 'Times New Roman', serif;
   --font-body: 'Inter', system-ui, sans-serif;
 
   --animate-float: float 6s ease-in-out infinite;
-  --animate-glow-pulse: glow-pulse 2s ease-in-out infinite;
   --animate-shimmer: shimmer 2s linear infinite;
   --animate-slide-up: slide-up 0.5s ease-out;
   --animate-slide-down: slide-down 0.3s ease-out;
@@ -73,7 +72,7 @@
 
   ::selection {
     background-color: var(--color-neon-pink);
-    color: white;
+    color: var(--color-text-primary);
   }
 
   ::-webkit-scrollbar {
@@ -85,29 +84,27 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: var(--color-neon-pink);
+    background: var(--color-border-light);
     border-radius: 4px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-neon-pink-light);
+    background: var(--color-neon-pink);
   }
 }
 
 @layer components {
   .btn-primary {
-    @apply bg-neon-pink text-white font-heading font-bold px-6 py-3 rounded-lg
-    transition-all duration-300 ease-out
-    hover:bg-neon-pink-dark hover:shadow-lg hover:shadow-neon-pink-glow hover:-translate-y-0.5
-    active:translate-y-0 active:shadow-md
+    @apply bg-neon-pink text-white font-heading font-bold px-6 py-3 rounded-md
+    transition-colors duration-200 ease-out
+    hover:bg-neon-pink-dark
     focus:outline-none focus:ring-2 focus:ring-neon-pink focus:ring-offset-2 focus:ring-offset-obsidian;
   }
 
   .btn-secondary {
-    @apply border-2 border-gold text-gold font-heading font-bold px-6 py-3 rounded-lg
-    bg-transparent transition-all duration-300 ease-out
-    hover:bg-gold hover:text-obsidian hover:shadow-lg hover:shadow-gold-glow hover:-translate-y-0.5
-    active:translate-y-0 active:shadow-md
+    @apply border border-gold text-gold font-heading font-bold px-6 py-3 rounded-md
+    bg-transparent transition-colors duration-200 ease-out
+    hover:bg-gold/10
     focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-obsidian;
   }
 
@@ -119,22 +116,22 @@
   }
 
   .card {
-    @apply bg-surface rounded-xl border border-border
-    transition-all duration-300 ease-out overflow-hidden
-    hover:border-neon-pink/30 hover:shadow-lg hover:shadow-neon-pink-glow/10;
+    @apply bg-surface rounded-lg border border-border
+    transition-colors duration-200 ease-out overflow-hidden
+    hover:border-neon-pink/50;
   }
 
   .card-gold {
-    @apply bg-surface rounded-xl border border-gold/20
-    transition-all duration-300 ease-out overflow-hidden
-    hover:border-gold/50 hover:shadow-lg hover:shadow-gold-glow/10;
+    @apply bg-surface rounded-lg border border-gold/20
+    transition-colors duration-200 ease-out overflow-hidden
+    hover:border-gold/40;
   }
 
   .input-field {
-    @apply w-full bg-obsidian-light border border-border rounded-lg px-4 py-3
+    @apply w-full bg-obsidian-light border border-border rounded-md px-4 py-3
     text-white placeholder:text-text-muted
-    transition-all duration-300 ease-out
-    focus:outline-none focus:border-neon-pink focus:ring-2 focus:ring-neon-pink/20
+    transition-colors duration-200 ease-out
+    focus:outline-none focus:border-neon-pink focus:ring-2 focus:ring-neon-pink/15
     hover:border-border-light;
   }
 
@@ -172,19 +169,19 @@
   }
 
   .gradient-text {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-neon-pink via-gold to-neon-pink;
+    @apply text-neon-pink;
   }
 
   .glass {
-    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl;
+    @apply bg-surface border border-border rounded-xl;
   }
 
   .neon-border {
-    @apply border border-neon-pink/50 shadow-[0_0_15px_rgba(255,0,127,0.15),inset_0_0_15px_rgba(255,0,127,0.05)];
+    @apply border border-neon-pink/50;
   }
 
   .gold-border {
-    @apply border border-gold/50 shadow-[0_0_15px_rgba(212,175,55,0.15),inset_0_0_15px_rgba(212,175,55,0.05)];
+    @apply border border-gold/50;
   }
 }
 
@@ -192,11 +189,6 @@
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-20px); }
-}
-
-@keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 0 20px rgba(255, 0, 127, 0.3); }
-  50% { box-shadow: 0 0 40px rgba(255, 0, 127, 0.6), 0 0 60px rgba(255, 0, 127, 0.2); }
 }
 
 @keyframes shimmer {
@@ -241,7 +233,7 @@
 
 /* Mandala decoration */
 .mandala-bg {
-  background-image: radial-gradient(circle at center, rgba(212, 175, 55, 0.03) 0%, transparent 70%);
+  background-image: radial-gradient(circle at center, rgba(192, 161, 109, 0.035) 0%, transparent 70%);
 }
 
 /* Noise texture overlay */
@@ -256,8 +248,5 @@
 
 /* Grid pattern */
 .grid-pattern {
-  background-size: 40px 40px;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-image: none;
 }

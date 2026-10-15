@@ -121,7 +121,7 @@ export default function OrdersPage() {
               px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200
               ${
                 filter === tab.value
-                  ? 'bg-neon-pink text-white shadow-lg shadow-neon-pink-glow'
+                  ? 'bg-neon-pink text-white'
                   : 'bg-surface text-text-secondary hover:text-white hover:bg-surface-hover'
               }
             `}

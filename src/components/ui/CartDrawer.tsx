@@ -65,7 +65,7 @@ export default function CartDrawer() {
               Your cart is empty
             </p>
             <p className="text-text-muted text-sm">
-              Add some rebel threads to get started!
+              Find something handmade to make your own.
             </p>
             <Link href="/shop" onClick={closeCart} className="btn-primary mt-2">
               Browse Collection

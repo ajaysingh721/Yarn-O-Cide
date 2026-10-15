@@ -154,10 +154,10 @@ export default function FeaturedProducts() {
         {/* Section heading */}
         <div className="text-center mb-14">
           <h2 className="section-heading mb-4">
-            HANDPICKED <span className="gradient-text">FOR YOU</span>
+            Made with <span className="gradient-text">care</span>
           </h2>
           <p className="section-subheading mx-auto">
-            Our artisans&apos; favorites — each piece a rebellion in thread
+            A few much-loved pieces, made with patience and a personal touch.
           </p>
         </div>
 

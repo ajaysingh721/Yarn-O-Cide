@@ -5,7 +5,7 @@ import Image from 'next/image';
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-obsidian text-white selection:bg-neon-pink selection:text-white flex flex-col">
+    <div className="min-h-screen bg-obsidian text-text-primary flex flex-col">
       <Navbar />
       <CartDrawer />
 
@@ -14,34 +14,41 @@ export default function AboutPage() {
           
           <div className="text-center mb-16">
             <h1 className="text-5xl md:text-7xl font-heading font-black tracking-tight mb-6 uppercase">
-              The <span className="gradient-text">Rebellion</span>
+              The <span className="gradient-text">hands behind it</span>
             </h1>
             <p className="text-lg md:text-xl text-text-secondary max-w-2xl mx-auto">
-              Yarn-o-Cide isn't just a brand. It's a statement. A fusion of ancient Indian artisanal craft and raw, unapologetic street energy.
+              Yarn-o-Cide brings together crochet, hand embroidery, and hand
+              painting—celebrating Indian craft and the beauty of things made by hand.
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-12 items-center mb-24">
             <div className="relative h-[400px] md:h-[500px] rounded-2xl overflow-hidden border border-border group">
-              <div className="absolute inset-0 bg-neon-pink/20 mix-blend-overlay z-10 group-hover:bg-transparent transition-colors duration-500" />
+              <div className="absolute inset-0 bg-gold/10 mix-blend-multiply z-10 group-hover:bg-transparent transition-colors duration-500" />
               <Image 
-                src="/images/brand/hero-banner.png" 
-                alt="Artisan crafting" 
+                src="/images/products/crochet-flowers.png"
+                alt="Crocheted flowers and yarn on a work table"
                 fill 
-                className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100" 
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover transition-transform duration-500 scale-105 group-hover:scale-100"
               />
             </div>
             
             <div className="space-y-6">
-              <h2 className="text-3xl font-heading font-bold">Our Roots</h2>
+              <h2 className="text-3xl font-heading font-bold">A studio for many crafts</h2>
               <p className="text-text-secondary leading-relaxed">
-                Born in the heart of India, we recognized a gap between traditional craftsmanship and modern aesthetic expression. For generations, the art of crochet has been passed down quietly. We decided to turn up the volume.
+                Our work draws on the patience and personality of handmade
+                traditions. From a line of embroidery to a brushstroke of color
+                or a carefully worked crochet stitch, every detail is shaped by
+                a maker.
               </p>
               <p className="text-text-secondary leading-relaxed">
-                By collaborating directly with master artisans, we take centuries-old techniques—mandalas, lacework, and intricate knotting—and inject them with neon dyes, metallic threads, and punk silhouettes. 
+                We bring these different techniques together in keepsakes,
+                accessories, and everyday pieces, made in thoughtful colors and
+                small batches.
               </p>
               <div className="pt-4 border-t border-border">
-                <span className="text-gold font-heading font-bold uppercase tracking-widest text-sm">Every Stitch Tells A Story.</span>
+                <span className="text-gold font-heading font-bold uppercase tracking-widest text-sm">Every handmade detail tells a story.</span>
               </div>
             </div>
           </div>
@@ -51,18 +58,18 @@ export default function AboutPage() {
             <div className="grid md:grid-cols-3 gap-8">
               <div className="space-y-3">
                 <div className="text-4xl mb-4">🧵</div>
-                <h3 className="font-bold text-neon-pink">Unapologetic Craft</h3>
-                <p className="text-sm text-text-secondary">We don't do subtle. We do bold, loud, and proud handcrafted artistry.</p>
+                <h3 className="font-bold text-neon-pink">Made with patience</h3>
+                <p className="text-sm text-text-secondary">Stitches, brushstrokes, and careful finishing all take time, skill, and care.</p>
               </div>
               <div className="space-y-3">
                 <div className="text-4xl mb-4">🤝</div>
-                <h3 className="font-bold text-neon-pink">Artisan Empowerment</h3>
-                <p className="text-sm text-text-secondary">Fair wages, safe spaces, and creative freedom for our network of creators.</p>
+                <h3 className="font-bold text-neon-pink">People before pace</h3>
+                <p className="text-sm text-text-secondary">We value the hands behind every crochet stitch, embroidered detail, and painted finish.</p>
               </div>
               <div className="space-y-3">
                 <div className="text-4xl mb-4">🌍</div>
-                <h3 className="font-bold text-neon-pink">Slow Fashion</h3>
-                <p className="text-sm text-text-secondary">No mass production. Limited drops. Quality that outlasts the apocalypse.</p>
+                <h3 className="font-bold text-neon-pink">Keep it close</h3>
+                <p className="text-sm text-text-secondary">Small batches and considered materials make pieces you can enjoy for years.</p>
               </div>
             </div>
           </div>

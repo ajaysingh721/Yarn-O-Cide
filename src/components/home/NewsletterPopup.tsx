@@ -109,7 +109,7 @@ export default function NewsletterPopup() {
                 <Gift size={24} className="text-neon-pink" />
               </div>
               <h3 className="font-heading font-bold text-white text-2xl mb-2">
-                JOIN THE <span className="gradient-text">YARN CIRCLE</span>
+                JOIN THE <span className="gradient-text">MAKERS CIRCLE</span>
               </h3>
               <p className="text-text-secondary text-sm leading-relaxed">
                 Get <span className="text-neon-pink font-bold">15% off</span> your

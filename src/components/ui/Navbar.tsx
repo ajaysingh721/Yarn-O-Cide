@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { ShoppingBag, Menu, X } from 'lucide-react';
 import { useCartStore } from '@/stores/cart-store';
 
@@ -53,14 +52,7 @@ export default function Navbar() {
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group">
-            <Image
-              src="/images/brand/logo.png"
-              alt="Yarn-o-Cide Logo"
-              width={50}
-              height={50}
-              className="rounded-full transition-transform duration-300 group-hover:scale-110"
-            />
-            <span className="gradient-text text-xl font-heading font-bold tracking-wider hidden sm:inline">
+            <span className="gradient-text text-xl font-heading font-bold tracking-wider">
               YARN-O-CIDE
             </span>
           </Link>
@@ -120,7 +112,7 @@ export default function Navbar() {
           <aside className="absolute right-0 top-0 h-full w-72 bg-obsidian-light border-l border-border animate-slide-in-right flex flex-col">
             {/* Drawer header */}
             <div className="flex items-center justify-between p-4 border-b border-border">
-              <span className="gradient-text text-lg font-heading font-bold tracking-wider">
+              <span className="text-text-primary text-lg font-heading font-bold tracking-wider">
                 YARN-O-CIDE
               </span>
               <button

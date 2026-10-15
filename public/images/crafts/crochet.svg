@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" fill="none">
+  <rect width="720" height="520" rx="24" fill="#EEE7DA"/>
+  <path d="M0 400c124-52 225 32 355-4s228-70 365-12v136H0V400Z" fill="#DCD1BF"/>
+  <ellipse cx="363" cy="415" rx="200" ry="27" fill="#C9BBA5"/>
+  <path d="M307 191c-64-44-146-12-154 57-7 64 49 111 116 91 19 44 68 68 119 51 44 49 123 46 155-7 32-54 3-126-60-140-14-79-110-102-176-52Z" fill="#C8846B"/>
+  <path d="M307 191c-64-44-146-12-154 57-7 64 49 111 116 91 19 44 68 68 119 51 44 49 123 46 155-7 32-54 3-126-60-140-14-79-110-102-176-52Z" stroke="#9F624F" stroke-width="5"/>
+  <path d="M203 220c45 15 63 42 70 84m-64-116c48 16 79 49 91 96m29-94c-12 40-4 81 22 119m18-130c-13 47 1 91 33 126m20-116c-10 39 6 72 34 98m-193 30c40-3 70 12 96 40m10-59c34-18 70-12 99 9m-79-144c33-12 65-7 93 15m-12 173c16-17 39-27 66-28" stroke="#E2B09A" stroke-width="7" stroke-linecap="round"/>
+  <path d="M182 328c-45 23-79 62-96 115" stroke="#7E886C" stroke-width="9" stroke-linecap="round"/>
+  <path d="M111 377c-33-23-62-21-86-4 22 28 50 37 86 28m-7 39c-29-16-53-13-74 4 21 21 46 28 75 19" fill="#8C9A79"/>
+  <path d="M107 396c-20-13-43-20-67-18m69 57c-17-9-36-12-54-7" stroke="#65725A" stroke-width="4" stroke-linecap="round"/>
+  <path d="m488 111 105 225" stroke="#927958" stroke-width="12" stroke-linecap="round"/>
+  <path d="m482 98 18 36-21 11-18-36 21-11Z" fill="#B7775D" stroke="#965B49" stroke-width="4"/>
+  <path d="M246 153c16-26 33-43 52-53" stroke="#B7775D" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="298" cy="98" r="7" fill="#B7775D"/>
+  <text x="360" y="478" fill="#665A49" font-family="Georgia,serif" font-size="22" letter-spacing="5" text-anchor="middle">CROCHETED BY HAND</text>
+</svg>

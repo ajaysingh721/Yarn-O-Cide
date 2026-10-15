@@ -98,7 +98,7 @@ function AmigurumiFields() {
                 px-5 py-2.5 rounded-lg font-heading font-bold text-sm transition-all duration-300
                 ${
                   isSelected
-                    ? 'bg-neon-pink text-white shadow-lg shadow-neon-pink-glow'
+                    ? 'bg-neon-pink text-white'
                     : 'bg-surface border border-border text-text-secondary hover:border-neon-pink/40 hover:text-white'
                 }
               `}

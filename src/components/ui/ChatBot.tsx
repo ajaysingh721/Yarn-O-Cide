@@ -452,13 +452,6 @@ export default function ChatBot() {
             ? 'bg-surface border border-border text-text-secondary hover:text-white'
             : 'bg-neon-pink hover:bg-neon-pink-dark text-white'
         }`}
-        style={
-          isOpen
-            ? {}
-            : {
-                boxShadow: '0 0 20px rgba(255,0,127,0.35), 0 4px 16px rgba(0,0,0,0.4)',
-              }
-        }
       >
         {isOpen ? (
           <X className="w-5 h-5" />
@@ -470,10 +463,6 @@ export default function ChatBot() {
           <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-gold border-2 border-obsidian text-[9px] text-obsidian font-bold flex items-center justify-center">
             1
           </span>
-        )}
-        {/* Pulse ring (when closed) */}
-        {!isOpen && (
-          <span className="absolute inset-0 rounded-full animate-ping bg-neon-pink/30 pointer-events-none" />
         )}
       </button>
     </>

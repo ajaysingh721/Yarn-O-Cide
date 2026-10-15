@@ -26,10 +26,10 @@ export default function SocialProof() {
         {/* Section heading */}
         <div className="text-center mb-14">
           <h2 className="section-heading mb-4">
-            WHAT THE <span className="gradient-text">TRIBE</span> SAYS
+            Notes from our <span className="gradient-text">community</span>
           </h2>
           <p className="section-subheading mx-auto">
-            Real stories from real rebels rocking our craft
+            Stories from people who value the time and care behind handmade work.
           </p>
         </div>
 

@@ -54,9 +54,9 @@ function ProgressBar() {
                   transition-all duration-300
                   ${
                     isCompleted
-                      ? 'bg-neon-pink text-white shadow-lg shadow-neon-pink-glow'
+                      ? 'bg-neon-pink text-white'
                       : isActive
-                        ? 'bg-neon-pink text-white ring-4 ring-neon-pink/30 shadow-lg shadow-neon-pink-glow animate-glow-pulse'
+                        ? 'bg-neon-pink text-white border-2 border-neon-pink-light'
                         : 'bg-surface border-2 border-border text-text-muted'
                   }
                 `}
@@ -135,12 +135,11 @@ export default function KillerCustomsPage() {
 
           <div className="relative z-10 mx-auto max-w-4xl px-4 text-center">
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-heading font-bold tracking-tight mb-4">
-              <span className="gradient-text">KILLER CUSTOMS</span>
+              <span className="gradient-text">MADE JUST FOR YOU</span>
             </h1>
             <p className="text-text-secondary text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
-              Bespoke, handcrafted-to-order crochet pieces — designed by you,
-              brought to life stitch-by-stitch by our master artisans. No
-              templates. No compromises.
+              Have an idea for a crochet, hand-embroidered, or hand-painted
+              piece? Share your inspiration and the details you have in mind.
             </p>
           </div>
         </section>

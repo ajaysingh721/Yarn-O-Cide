@@ -64,7 +64,7 @@ export default function ReferralSection() {
           <Share2 size={28} className="text-neon-pink" />
         </div>
         <h2 className="section-heading mb-4">
-          SPREAD THE <span className="gradient-text">REBELLION</span>
+          Share the <span className="gradient-text">handmade love</span>
         </h2>
         <p className="section-subheading mx-auto mb-10">
           Share the love, earn rewards. Get ₹150 off for every friend who makes a

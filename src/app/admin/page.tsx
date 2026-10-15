@@ -32,7 +32,7 @@ function formatINR(amount: number): string {
 }
 
 // ── Chart color palette ───────────────────────────────────
-const PIE_COLORS = ['#ffaa00', '#FF007F', '#00d68f'];
+const PIE_COLORS = ['#c0a16d', '#b7775d', '#9ba987'];
 
 // ── Custom tooltip ────────────────────────────────────────
 function RevenueTooltip({
@@ -151,19 +151,19 @@ export default function AdminDashboardPage() {
             >
               <defs>
                 <linearGradient id="revenueGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#FF007F" stopOpacity={0.4} />
-                  <stop offset="100%" stopColor="#FF007F" stopOpacity={0} />
+                  <stop offset="0%" stopColor="#b7775d" stopOpacity={0.12} />
+                  <stop offset="100%" stopColor="#b7775d" stopOpacity={0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#2a2a3e" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#494137" />
               <XAxis
                 dataKey="month"
-                tick={{ fill: '#6b6b7b', fontSize: 12 }}
-                axisLine={{ stroke: '#2a2a3e' }}
+                tick={{ fill: '#958a7b', fontSize: 12 }}
+                axisLine={{ stroke: '#494137' }}
                 tickLine={false}
               />
               <YAxis
-                tick={{ fill: '#6b6b7b', fontSize: 12 }}
+                tick={{ fill: '#958a7b', fontSize: 12 }}
                 axisLine={false}
                 tickLine={false}
                 tickFormatter={(v: number) => `₹${(v / 1000).toFixed(0)}k`}
@@ -172,7 +172,7 @@ export default function AdminDashboardPage() {
               <Area
                 type="monotone"
                 dataKey="revenue"
-                stroke="#FF007F"
+                stroke="#b7775d"
                 strokeWidth={2}
                 fill="url(#revenueGrad)"
               />
@@ -211,8 +211,8 @@ export default function AdminDashboardPage() {
                 </Pie>
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#1e1e2e',
-                    border: '1px solid #2a2a3e',
+                    backgroundColor: '#302b24',
+                    border: '1px solid #494137',
                     borderRadius: '8px',
                     color: '#fff',
                     fontSize: '13px',
@@ -240,25 +240,25 @@ export default function AdminDashboardPage() {
                 layout="vertical"
                 margin={{ top: 0, right: 10, left: 0, bottom: 0 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="#2a2a3e" horizontal={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#494137" horizontal={false} />
                 <XAxis
                   type="number"
-                  tick={{ fill: '#6b6b7b', fontSize: 11 }}
+                  tick={{ fill: '#958a7b', fontSize: 11 }}
                   axisLine={false}
                   tickLine={false}
                 />
                 <YAxis
                   type="category"
                   dataKey="name"
-                  tick={{ fill: '#a0a0b0', fontSize: 11 }}
+                  tick={{ fill: '#c7bcad', fontSize: 11 }}
                   axisLine={false}
                   tickLine={false}
                   width={140}
                 />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#1e1e2e',
-                    border: '1px solid #2a2a3e',
+                    backgroundColor: '#302b24',
+                    border: '1px solid #494137',
                     borderRadius: '8px',
                     color: '#fff',
                     fontSize: '13px',
@@ -268,7 +268,7 @@ export default function AdminDashboardPage() {
                     name === 'revenue' ? 'Revenue' : 'Sales',
                   ]}
                 />
-                <Bar dataKey="sales" fill="#D4AF37" radius={[0, 4, 4, 0]} barSize={16} />
+                <Bar dataKey="sales" fill="#c0a16d" radius={[0, 4, 4, 0]} barSize={16} />
               </BarChart>
             </ResponsiveContainer>
           </div>

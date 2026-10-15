@@ -149,7 +149,7 @@ export default function ShopPage() {
             THE <span className="gradient-text">COLLECTION</span>
           </h1>
           <p className="section-subheading mx-auto mt-3">
-            Handcrafted rebel threads — every stitch a revolution.
+            Thoughtful handmade pieces, each shaped by the person who made it.
           </p>
         </div>
       </section>
@@ -237,7 +237,7 @@ export default function ShopPage() {
               onClick={() => setActiveCategory('all')}
               className={`px-4 py-2 rounded-full text-sm font-semibold transition-all ${
                 activeCategory === 'all'
-                  ? 'bg-neon-pink text-white shadow-lg shadow-neon-pink-glow'
+                  ? 'bg-neon-pink text-white'
                   : 'bg-surface text-text-secondary border border-border hover:border-neon-pink/30 hover:text-white'
               }`}
             >
@@ -249,7 +249,7 @@ export default function ShopPage() {
                 onClick={() => setActiveCategory(cat.id as ProductCategory)}
                 className={`px-4 py-2 rounded-full text-sm font-semibold transition-all ${
                   activeCategory === cat.id
-                    ? 'bg-neon-pink text-white shadow-lg shadow-neon-pink-glow'
+                    ? 'bg-neon-pink text-white'
                     : 'bg-surface text-text-secondary border border-border hover:border-neon-pink/30 hover:text-white'
                 }`}
               >
@@ -398,7 +398,7 @@ export default function ShopPage() {
                             disabled={!product.inStock}
                             className={`p-2.5 rounded-lg transition-all ${
                               product.inStock
-                                ? 'bg-neon-pink/10 text-neon-pink hover:bg-neon-pink hover:text-white hover:shadow-lg hover:shadow-neon-pink-glow'
+                                ? 'bg-neon-pink/10 text-neon-pink hover:bg-neon-pink hover:text-white'
                                 : 'bg-surface text-text-muted cursor-not-allowed'
                             }`}
                             aria-label={`Add ${product.name} to cart`}

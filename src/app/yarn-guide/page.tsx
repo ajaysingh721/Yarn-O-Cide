@@ -202,7 +202,7 @@ export default function YarnGuidePage() {
             </span>
             <h1 className="font-heading font-bold text-4xl sm:text-5xl md:text-6xl leading-tight">
               The{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-neon-pink via-neon-pink-light to-gold">
+              <span className="gradient-text">
                 Yarn Guide
               </span>
             </h1>

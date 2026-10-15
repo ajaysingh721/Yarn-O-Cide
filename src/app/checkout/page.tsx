@@ -349,7 +349,7 @@ export default function CheckoutPage() {
                       <button 
                         onClick={() => { setOrderError(''); handlePlaceOrder(); }} 
                         disabled={isProcessing}
-                        className="btn-primary w-full flex justify-center items-center gap-2 py-4 text-lg shadow-[0_0_20px_rgba(255,0,127,0.4)]"
+                        className="btn-primary w-full flex justify-center items-center gap-2 py-4 text-lg"
                       >
                         {isProcessing ? (
                           <span className="animate-pulse">Processing...</span>

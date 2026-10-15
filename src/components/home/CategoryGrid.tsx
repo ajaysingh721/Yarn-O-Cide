@@ -1,83 +1,85 @@
-'use client';
-
-import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { categories } from '@/data';
+
+const crafts = [
+  {
+    name: 'Hand crochet',
+    image: '/images/crafts/crochet.svg',
+    alt: 'Illustration of a handmade crochet flower and hook',
+    description:
+      'Soft, tactile pieces shaped stitch by stitch, from keepsakes to everyday companions.',
+    detail: 'Yarn, hook & patience',
+  },
+  {
+    name: 'Hand embroidery',
+    image: '/images/crafts/embroidery.svg',
+    alt: 'Illustration of a floral hand-embroidery hoop',
+    description:
+      'Thoughtful threadwork that brings little details, patterns, and stories to fabric.',
+    detail: 'Needle, thread & detail',
+  },
+  {
+    name: 'Hand painting',
+    image: '/images/crafts/hand-painting.svg',
+    alt: 'Illustration of a hand-painted floral keepsake and paintbrush',
+    description:
+      'One-of-a-kind color and brushwork, applied by hand to objects made to be lived with.',
+    detail: 'Brush, color & character',
+  },
+];
 
 export default function CategoryGrid() {
-  const [visible, setVisible] = useState(false);
-  const sectionRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15 }
-    );
-
-    const current = sectionRef.current;
-    if (current) observer.observe(current);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section ref={sectionRef} className="py-20 md:py-28 px-4 sm:px-6 lg:px-8">
+    <section className="py-20 md:py-28 px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
-        {/* Section heading */}
         <div className="text-center mb-14">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold mb-3">
+            Three crafts, one love for making
+          </p>
           <h2 className="section-heading mb-4">
-            EXPLORE THE <span className="gradient-text">CRAFT</span>
+            Made by hand, <span className="gradient-text">in many ways</span>
           </h2>
           <p className="section-subheading mx-auto">
-            From festival royalty to street rebel — find your vibe
+            Crochet, embroidery, and painting—each with its own rhythm, texture,
+            and story.
           </p>
         </div>
 
-        {/* Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {categories.map((cat, index) => (
-            <Link
-              key={cat.id}
-              href={`/shop?category=${cat.id}`}
-              className={`group card p-6 flex flex-col items-center text-center hover:neon-border transition-all duration-500 ${
-                visible
-                  ? 'opacity-100 translate-y-0'
-                  : 'opacity-0 translate-y-8'
-              }`}
-              style={{
-                transitionDelay: visible ? `${index * 100}ms` : '0ms',
-              }}
-            >
-              {/* Emoji icon */}
-              <div className="text-5xl mb-4 transition-transform duration-300 group-hover:scale-110">
-                {cat.icon}
-              </div>
-
-              {/* Category name */}
-              <h3 className="font-heading font-bold text-white text-lg mb-2 group-hover:text-neon-pink transition-colors">
-                {cat.name}
-              </h3>
-
-              {/* Description */}
-              <p className="text-text-secondary text-sm mb-4 leading-relaxed">
-                {cat.description}
-              </p>
-
-              {/* Product count + arrow */}
-              <div className="mt-auto flex items-center gap-2 text-text-muted text-xs font-semibold uppercase tracking-wider group-hover:text-neon-pink transition-colors">
-                {cat.productCount} {cat.productCount === 1 ? 'Product' : 'Products'}
-                <ArrowRight
-                  size={14}
-                  className="transition-transform group-hover:translate-x-1"
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {crafts.map((craft) => (
+            <article key={craft.name} className="card flex flex-col">
+              <div className="relative aspect-[4/3] overflow-hidden bg-[#EEE7DA]">
+                <Image
+                  src={craft.image}
+                  alt={craft.alt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover"
                 />
               </div>
-            </Link>
+              <div className="flex flex-1 flex-col p-6">
+                <p className="text-xs font-semibold uppercase tracking-widest text-gold mb-2">
+                  {craft.detail}
+                </p>
+                <h3 className="font-heading font-bold text-white text-2xl mb-3">
+                  {craft.name}
+                </h3>
+                <p className="text-text-secondary text-sm leading-relaxed">
+                  {craft.description}
+                </p>
+              </div>
+            </article>
           ))}
+        </div>
+
+        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <Link href="/shop" className="btn-primary inline-flex items-center gap-2">
+            Browse the collection <ArrowRight size={16} />
+          </Link>
+          <Link href="/customs" className="btn-secondary">
+            Ask about a handmade piece
+          </Link>
         </div>
       </div>
     </section>

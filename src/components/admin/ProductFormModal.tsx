@@ -314,7 +314,7 @@ export default function ProductFormModal({ product, onClose, onSave }: ProductFo
                       const newColors = [...colors];
                       newColors[i].name = e.target.value;
                       setColors(newColors);
-                    }} className="input-field flex-1" placeholder="Color Name (e.g. Neon Pink)" />
+                    }} className="input-field flex-1" placeholder="Color Name (e.g. Muted Rose)" />
                     <input type="color" value={c.hex || '#000000'} onChange={e => {
                       const newColors = [...colors];
                       newColors[i].hex = e.target.value;

@@ -206,7 +206,7 @@ export default function ProductDetailClient({
                       onClick={() => setSelectedImage(i)}
                       className={`relative h-20 w-20 rounded-lg overflow-hidden border-2 transition-all ${
                         selectedImage === i
-                          ? 'border-neon-pink shadow-lg shadow-neon-pink-glow'
+                          ? 'border-neon-pink'
                           : 'border-border hover:border-border-light'
                       }`}
                     >
@@ -299,7 +299,7 @@ export default function ProductDetailClient({
                         onClick={() => setSelectedSize(size)}
                         className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
                           selectedSize === size
-                            ? 'bg-neon-pink text-white shadow-lg shadow-neon-pink-glow'
+                            ? 'bg-neon-pink text-white'
                             : 'bg-surface text-text-secondary border border-border hover:border-neon-pink/30 hover:text-white'
                         }`}
                       >

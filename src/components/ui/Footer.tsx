@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { Camera, MessageCircle, Video, Mail, Heart } from 'lucide-react';
 
 const shopLinks = [
@@ -45,23 +44,16 @@ export default function Footer() {
           {/* Brand column */}
           <div className="lg:col-span-1">
             <Link href="/" className="flex items-center gap-3 mb-4">
-              <Image
-                src="/images/brand/logo.png"
-                alt="Yarn-o-Cide"
-                width={40}
-                height={40}
-                className="rounded-full"
-              />
-              <span className="gradient-text text-lg font-heading font-bold tracking-wider">
+              <span className="text-neon-pink text-lg font-heading font-bold tracking-wider">
                 YARN-O-CIDE
               </span>
             </Link>
             <p className="text-text-secondary text-sm leading-relaxed">
-              Traditional Craft × Rebel Energy
+              Handmade, in every form.
             </p>
             <p className="text-text-muted text-xs mt-3 leading-relaxed">
-              Every piece is hand-crocheted by skilled Indian artisans — blending
-              centuries of heritage with street-punk spirit.
+              Crochet, hand embroidery, and hand painting from India—made with
+              care for the craft, the maker, and the person who brings it home.
             </p>
           </div>
 
@@ -135,7 +127,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="p-2 rounded-lg bg-surface text-text-secondary border border-border transition-all duration-200 hover:text-neon-pink hover:border-neon-pink/30 hover:shadow-sm hover:shadow-neon-pink-glow"
+                  className="p-2 rounded-lg bg-surface text-text-secondary border border-border transition-colors duration-200 hover:text-neon-pink hover:border-neon-pink/30"
                 >
                   <social.icon size={18} />
                 </a>
@@ -166,7 +158,7 @@ export default function Footer() {
         {/* Bottom line */}
         <div className="mt-12 pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-text-muted text-xs text-center sm:text-left">
-            © 2026 Yarn-o-Cide. Every Stitch Tells a Story.
+            © 2026 Yarn-o-Cide. Every handmade detail tells a story.
           </p>
           <p className="text-text-muted text-xs flex items-center gap-1">
             Made with <Heart size={12} className="text-neon-pink" /> in India

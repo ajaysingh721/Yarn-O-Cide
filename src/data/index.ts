@@ -6,9 +6,9 @@ import { Product, Review, Campaign, NewsletterSubscriber, Order, CustomOrder } f
 export const products: Product[] = [
   {
     id: 'p1',
-    name: 'Neon Mandala Choker Necklace',
+    name: 'Rose & Gold Mandala Choker',
     slug: 'neon-mandala-choker',
-    description: 'Hand-crocheted choker necklace with intricate mandala patterns in neon pink and antique gold thread.',
+    description: 'Hand-crocheted choker necklace with intricate mandala patterns in muted rose and antique gold thread.',
     longDescription: 'This showstopper choker necklace is handcrafted over 20+ hours by our master artisans using premium organic cotton yarn. Each mandala motif is inspired by ancient Indian patterns, reimagined with a modern twist. A true premium jewelry accessory.',
     price: 1499,
     compareAtPrice: 1999,
@@ -19,8 +19,8 @@ export const products: Product[] = [
     stockCount: 5,
     sizes: ['One Size'],
     colors: [
-      { name: 'Neon Pink', hex: '#FF007F' },
-      { name: 'Antique Gold', hex: '#D4AF37' },
+      { name: 'Muted Rose', hex: '#B7775D' },
+      { name: 'Antique Gold', hex: '#C0A16D' },
     ],
     yarnType: 'Organic Cotton',
     careInstructions: [
@@ -54,8 +54,8 @@ export const products: Product[] = [
     inStock: true,
     stockCount: 3,
     colors: [
-      { name: 'Neon Magenta', hex: '#FF007F' },
-      { name: 'Obsidian Black', hex: '#121212' },
+      { name: 'Rosewood', hex: '#995C47' },
+      { name: 'Soft Charcoal', hex: '#494137' },
     ],
     yarnType: 'Chunky Acrylic + Metallic Blend',
     careInstructions: [
@@ -90,8 +90,8 @@ export const products: Product[] = [
     inStock: true,
     stockCount: 2,
     colors: [
-      { name: 'Forest Green', hex: '#0B6623' },
-      { name: 'Indigo Dream', hex: '#4B0082' },
+      { name: 'Forest Green', hex: '#68785F' },
+      { name: 'Indigo Dream', hex: '#706B7A' },
     ],
     yarnType: 'Organic Cotton + Metallic Blend',
     careInstructions: [
@@ -125,8 +125,8 @@ export const products: Product[] = [
     inStock: true,
     stockCount: 8,
     colors: [
-      { name: 'Heritage Mix', hex: '#D4AF37' },
-      { name: 'Neon Remix', hex: '#FF007F' },
+      { name: 'Heritage Mix', hex: '#C0A16D' },
+      { name: 'Terracotta', hex: '#B7775D' },
     ],
     yarnType: 'Premium Merino Wool',
     careInstructions: [
@@ -162,7 +162,7 @@ export const products: Product[] = [
     stockCount: 4,
     sizes: ['Standard Bouquet'],
     colors: [
-      { name: 'Soft Pastels', hex: '#FFB6C1' },
+      { name: 'Soft Pastels', hex: '#D7B8AC' },
     ],
     yarnType: 'Organic Cotton + Metallic Gold Thread',
     careInstructions: [
@@ -184,7 +184,7 @@ export const products: Product[] = [
   },
   {
     id: 'p6',
-    name: 'Cyberpunk Crochet Keychain',
+    name: 'Crochet Cactus Keychain',
     slug: 'cyberpunk-crochet-keychain',
     description: 'Mini hand-crocheted cactus keychain in a miniature pot. Cute pocket-sized charm.',
     longDescription: 'Our cutest keychain yet! A tiny hand-crocheted potted cactus with a pink flower, fitted with a robust metal ring. Adds personality to your keys, backpack, or mini purse bag.',
@@ -197,7 +197,7 @@ export const products: Product[] = [
     stockCount: 15,
     sizes: ['One Size'],
     colors: [
-      { name: 'Cactus Green', hex: '#00FF00' },
+      { name: 'Cactus Green', hex: '#788568' },
     ],
     yarnType: 'Chunky Acrylic',
     careInstructions: [
@@ -228,8 +228,8 @@ export const products: Product[] = [
     inStock: true,
     stockCount: 12,
     colors: [
-      { name: 'Orange Marigold', hex: '#FFA500' },
-      { name: 'Rose Red', hex: '#FF0000' },
+      { name: 'Orange Marigold', hex: '#C68F56' },
+      { name: 'Rose Red', hex: '#A65F55' },
     ],
     yarnType: 'Organic Cotton',
     careInstructions: [
@@ -295,7 +295,7 @@ export const products: Product[] = [
     inStock: true,
     stockCount: 10,
     colors: [
-      { name: 'Forest Green', hex: '#0B6623' },
+      { name: 'Forest Green', hex: '#6F7F61' },
     ],
     yarnType: 'Chunky Acrylic',
     careInstructions: [
@@ -474,7 +474,7 @@ export const reviews: Review[] = [
     customerName: 'Priya M.',
     rating: 5,
     title: 'Absolute showstopper!',
-    text: 'I wore this to Sunburn festival and got stopped literally 20 times for photos. The quality is insane — you can feel the hours of work in every stitch. The neon pink under UV lights? UNREAL. Worth every rupee.',
+    text: 'I wore this to a festival and got stopped for photos all evening. You can feel the hours of work in every stitch. The soft rose color is lovely. Worth every rupee.',
     images: [],
     isVerified: true,
     createdAt: '2026-01-20',
@@ -548,7 +548,7 @@ export const activeCampaign: Campaign = {
   startDate: '2026-07-10',
   endDate: '2026-08-05',
   discountPercent: 15,
-  isActive: true,
+  isActive: false,
   products: ['p4', 'p2', 'p8', 'p9'],
 };
 
@@ -558,7 +558,7 @@ export const activeCampaign: Campaign = {
 export const sampleOrders: Order[] = [
   {
     id: 'ORD-2026-001',
-    items: [{ product: products[0], quantity: 1, selectedSize: 'M', selectedColor: 'Neon Pink' }],
+    items: [{ product: products[0], quantity: 1, selectedSize: 'M', selectedColor: 'Muted Rose' }],
     totalAmount: 3499,
     subtotal: 3499,
     shipping: 0,
@@ -641,7 +641,7 @@ export const sampleCustomOrders: CustomOrder[] = [
     itemType: 'Gaming Chair Cover',
     measurements: { seatWidth: '50cm', backHeight: '70cm', seatDepth: '45cm' },
     referenceImages: [],
-    additionalNotes: 'Want a cyberpunk-themed chair cover for my streaming setup. Neon colors, geometric patterns.',
+    additionalNotes: 'Want a chair cover for my streaming setup in muted teal and rust, with geometric patterns.',
     status: 'quoted',
     quotedPrice: 4999,
     estimatedDays: 14,
@@ -688,13 +688,13 @@ export const yarnOptions = [
 ];
 
 export const colorOptions = [
-  { id: 'marigold-yellow', name: 'Marigold Yellow', hex: '#FFA500' },
-  { id: 'kumkum-crimson', name: 'Kumkum Crimson', hex: '#DC143C' },
-  { id: 'peacock-cyan', name: 'Peacock Cyan', hex: '#00CED1' },
-  { id: 'indigo', name: 'Indigo', hex: '#4B0082' },
-  { id: 'neon-pink-remix', name: 'Neon Pink Remix', hex: '#FF007F' },
-  { id: 'neon-green-remix', name: 'Neon Green Remix', hex: '#39FF14' },
-  { id: 'gold-remix', name: 'Gold Remix', hex: '#D4AF37' },
+  { id: 'marigold-yellow', name: 'Marigold', hex: '#C69A67' },
+  { id: 'kumkum-crimson', name: 'Kumkum', hex: '#A65F55' },
+  { id: 'peacock-cyan', name: 'Peacock Teal', hex: '#6D8178' },
+  { id: 'indigo', name: 'Soft Indigo', hex: '#696376' },
+  { id: 'neon-pink-remix', name: 'Rosewood', hex: '#B7775D' },
+  { id: 'neon-green-remix', name: 'Moss Green', hex: '#788568' },
+  { id: 'gold-remix', name: 'Soft Gold', hex: '#C0A16D' },
 ];
 
 // ============================================================
@@ -729,7 +729,7 @@ export const adminStats = {
     { status: 'Shipped', count: 244 },
   ],
   topProducts: [
-    { name: 'Neon Mandala Crop Top', sales: 127, revenue: 189900 },
+    { name: 'Mandala Crochet Crop Top', sales: 127, revenue: 189900 },
     { name: 'Desi Heritage Amigurumi', sales: 89, revenue: 152700 },
     { name: 'Royal Crochet Dupatta', sales: 72, revenue: 215900 },
     { name: 'Rebel Paisley Crossbody', sales: 65, revenue: 98700 },
